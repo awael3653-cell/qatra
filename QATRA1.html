@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قطرة – إزاي منهدرش المية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add('js','sp-open')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--bg:#04121C;--bg2:#0A2536;--tx:#E8FBFF;--mu:#9DBFCB;--aq:#3DD9E8;--co:#FF7A4D;--ln:#17465C;--card:#0C2C40;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F1FAFC;--bg2:#E1F3F7;--tx:#082231;--mu:#476878;--aq:#0A7C8F;--co:#D9481F;--ln:#B7DCE4;--card:#FFFFFF;color-scheme:light}}
+:root[data-theme="light"]{--bg:#F1FAFC;--bg2:#E1F3F7;--tx:#082231;--mu:#476878;--aq:#0A7C8F;--co:#D9481F;--ln:#B7DCE4;--card:#FFFFFF;color-scheme:light}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.95 "Readex Pro",Tahoma,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Readex Pro",Tahoma,sans-serif;font-weight:600;line-height:1.35;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+#gauge{position:fixed;inset-block:0;inset-inline-start:0;width:5px;background:var(--ln);z-index:20}
+#gauge i{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(var(--aq),#1E7FB8);transition:height .15s}
+.bar{position:fixed;top:env(safe-area-inset-top,0px);inset-inline:0;z-index:15;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 18px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--tx)}
+.brand b{font:600 18px "Readex Pro",sans-serif}
+.logo{width:22px;height:28px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.burger{justify-self:start;width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-content:center;gap:5px;border-radius:12px}
+.burger span{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--tx);transition:width .3s,background .3s}
+.burger span:nth-child(2){width:16px}
+.burger:hover span{background:var(--aq)}.burger:hover span:nth-child(2){width:24px}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+.drawer{position:fixed;inset:0;z-index:30;visibility:hidden;pointer-events:none;transition:visibility 0s .5s}
+.drawer.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.bk{position:absolute;inset:0;background:#04121Cb3;opacity:0;transition:opacity .45s}
+.open .bk{opacity:1}
+.pn{position:absolute;inset-block:0;inset-inline-start:0;width:min(400px,88vw);background:var(--bg2);padding:20px 26px 28px;overflow:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1);border-inline-end:1px solid var(--ln)}
+html[dir=rtl] .pn{transform:translateX(105%)}html[dir=ltr] .pn{transform:translateX(-105%)}
+.drawer.open .pn{transform:none}
+.x{width:44px;height:44px;border:1px solid var(--ln);border-radius:50%;background:transparent;color:var(--tx);font-size:20px;cursor:pointer;transition:transform .3s,border-color .3s}
+.x:hover{transform:rotate(90deg);border-color:var(--aq)}
+.ml{margin:14px 0 22px}
+.ml a{display:block;padding:11px 4px;color:var(--tx);text-decoration:none;font-size:19px;font-weight:500;border-bottom:1px solid var(--ln);opacity:0;transform:translateX(26px);transition:opacity .5s var(--d,0s),transform .5s var(--d,0s),color .2s,padding .25s}
+html[dir=ltr] .ml a{transform:translateX(-26px)}
+.drawer.open .ml a{opacity:1;transform:none}
+.ml a:hover{color:var(--aq);padding-inline-start:12px}
+.pn .lb{margin:0 0 8px;color:var(--mu);font-size:15px}
+.sw{display:flex;gap:8px}
+.sw button{flex:1;padding:11px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:var(--tx);font:500 16px "Readex Pro",sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.sw button[aria-pressed=true]{background:var(--aq);color:#04121C;border-color:var(--aq)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:radial-gradient(120% 90% at 70% 0%,#0E4766 0%,#062033 55%,#04121C 100%);color:#E8FBFF;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-top:100px;padding-bottom:150px}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:700;background:linear-gradient(120deg,#E8FBFF 30%,#3DD9E8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font-size:clamp(22px,4.2vw,36px);margin-top:6px;font-weight:500}
+.hero p{max-width:30em;color:#B7D9E4;margin:16px 0 26px}
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;background:#3DD9E8;color:#04121C;font:600 16px "Readex Pro",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -8px #3DD9E8}
+.live{margin-top:34px;display:flex;width:fit-content;max-width:100%;gap:14px;align-items:center;padding:12px 20px;border:1px solid #1E6A8A;border-radius:16px;background:#0A2A3dcc}
+.live strong{font:700 32px "Readex Pro",sans-serif;color:#FF7A4D;min-width:4.6ch}
+.live span{font-size:14px;color:#B7D9E4;max-width:17em;line-height:1.7}
+.drops i{position:absolute;top:-30px;width:10px;height:16px;border-radius:50%/60% 60% 40% 40%;background:#3DD9E8;opacity:0;animation:rain linear infinite}
+@keyframes rain{0%{transform:translateY(0);opacity:0}10%{opacity:.7}100%{transform:translateY(105vh);opacity:0}}
+.waves{position:absolute;bottom:-2px;left:0;width:200%;height:140px;z-index:1;animation:slide 14s linear infinite}
+.waves.b{animation-duration:9s;animation-direction:reverse;opacity:.55;height:110px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.mq{overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--ln);padding:16px 0}
+.mq-track{display:flex;width:max-content;direction:ltr;animation:slide 32s linear infinite}
+html[dir=rtl] .mq-track{animation-direction:reverse}
+.mq-set{display:flex;flex:none}
+.mq-set span{font:600 22px "Readex Pro",sans-serif;white-space:nowrap;color:var(--tx);display:flex;align-items:center}
+.mq-set span:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--aq);margin-inline:34px}
+section{padding:92px 0}
+section+section{border-top:1px solid var(--ln)}
+.alt{background:var(--bg2)}
+h2{font-size:clamp(28px,5.4vw,46px);margin-bottom:14px}
+.sub{color:var(--mu);max-width:34em;margin:0 0 40px}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.stat{padding:26px;border-radius:22px;background:var(--card);border:1px solid var(--ln)}
+.stat b{font:700 52px "Readex Pro",sans-serif;color:var(--aq);line-height:1.2}
+.stat b.sm{display:block;font-size:24px;line-height:1.4;overflow-wrap:anywhere;margin-bottom:4px}
+.stat p{margin:6px 0 0;font-size:15.5px;color:var(--mu);line-height:1.8}
+.path{position:relative;margin:0;padding:0;list-style:none}
+.path:before{content:"";position:absolute;inset-block:12px;inset-inline-start:21px;width:2px;background:linear-gradient(var(--aq),var(--ln))}
+.path li{position:relative;padding:0 0 34px;padding-inline-start:64px}
+.path li:last-child{padding-bottom:0}
+.path em{position:absolute;inset-inline-start:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--bg);border:2px solid var(--aq);display:grid;place-items:center;font:600 18px "Readex Pro",sans-serif;color:var(--aq);font-style:normal}
+.path h3{font-size:22px;margin-bottom:2px}
+.path p{margin:0;color:var(--mu)}
+.calc{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;align-items:start}
+@media(max-width:780px){.calc{grid-template-columns:1fr}}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:15px 18px;margin-bottom:10px;border-radius:16px;background:var(--card);border:1px solid var(--ln);cursor:pointer;transition:border-color .25s}
+.opt:has(input:checked){border-color:var(--aq)}
+.opt input{width:22px;height:22px;margin-top:7px;accent-color:var(--aq);flex:none}
+.opt small{display:block;color:var(--mu);font-size:14px;line-height:1.7}
+.tank{position:sticky;top:90px;height:330px;border-radius:26px;border:2px solid var(--aq);overflow:hidden;background:var(--card)}
+.tank .fill{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(#3DD9E8aa,#1E7FB8cc);transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.tank .fill:before{content:"";position:absolute;top:-14px;left:0;width:200%;height:16px;background:radial-gradient(14px 14px at 14px 14px,#3DD9E8aa 98%,transparent) repeat-x;background-size:28px 16px;animation:slide 4s linear infinite}
+.tank .read{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:14px}
+.tank .read strong{font:700 50px "Readex Pro",sans-serif;line-height:1.2}
+.tank .read span{font-size:15px}
+.fig{width:100%;height:auto;display:block;margin:6px 0 22px;direction:ltr}
+.fig text{fill:var(--tx);font:500 13px "Readex Pro",Tahoma,sans-serif}
+.hot{fill:var(--co);transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.45}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{font:500 15px "Readex Pro",sans-serif;padding:10px 22px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:var(--tx);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tabs button[aria-selected=true]{background:var(--aq);color:#04121C;border-color:var(--aq)}
+.panel{display:none}
+.panel.on{display:block;animation:pin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}}
+.panel li{margin-bottom:10px}
+.panel b{color:var(--aq);font-weight:600}
+details{border-bottom:1px solid var(--ln);padding:6px 0}
+summary{cursor:pointer;font:500 19px "Readex Pro",sans-serif;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 30px/1 sans-serif;color:var(--aq);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0 0 16px;color:var(--mu);animation:pin .45s}
+.pledge{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.pledge input{flex:1 1 220px;padding:14px 20px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:400 16px "Readex Pro",sans-serif}
+#card{display:none;padding:34px;border-radius:26px;background:linear-gradient(135deg,#0E4766,#062033);color:#E8FBFF;border:1px solid #3DD9E8;animation:pin .7s}
+#card.on{display:block}
+#card h3{font-size:28px;color:#3DD9E8;margin-bottom:8px}
+.note{font-size:14px;color:var(--mu)}
+.sw2{display:flex;gap:8px;margin-bottom:8px}
+.sw2 button{flex:1;padding:11px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:var(--tx);font:500 15px "Readex Pro",sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.sw2 button[aria-pressed=true]{background:var(--aq);color:#04121C;border-color:var(--aq)}
+html.sp-open{overflow:hidden}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px 24px;background:radial-gradient(120% 90% at 50% 0%,#0E4766 0%,#062033 55%,#04121C 100%);color:#E8FBFF;text-align:center;transition:opacity .8s,transform .8s,visibility 0s .8s}
+#splash.out{opacity:0;transform:scale(1.06);visibility:hidden;pointer-events:none}
+.sp-top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);inset-inline:18px;display:flex;justify-content:space-between;gap:8px}
+.sp-pill{padding:8px 16px;border-radius:999px;border:1px solid #1E6A8A;background:#0A2A3d99;color:#E8FBFF;font:500 14px "Readex Pro",sans-serif;cursor:pointer;transition:border-color .25s}
+.sp-pill:hover{border-color:#3DD9E8}
+.sp-k{margin:0;color:#B7D9E4;font-size:15px}
+.sp-num{display:block;font:700 clamp(72px,17vw,150px)/1.05 "Readex Pro",sans-serif;color:#FF8A66;text-decoration:none;text-shadow:0 0 50px #FF7A4D66}
+.sp-cap{min-height:3.4em;max-width:26em;margin:2px 0 4px;color:#B7D9E4;font-size:16px;line-height:1.7}
+.sp-jug{width:min(280px,58vw);height:auto;overflow:visible;direction:ltr}
+.sp-jug text{font:600 14px "Readex Pro",sans-serif}
+#spH{transform-box:fill-box;transform-origin:50% 50%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+#spsvg.closed #spH{transform:rotate(90deg)}
+#spsvg.closed .sdp,#spsvg.closed .ring{display:none}
+#spHit:focus-visible{stroke:#FF7A4D;stroke-width:3}
+.sdp{fill:#4FC3F7;transform-box:fill-box;animation:sdf 1s ease-in infinite}
+@keyframes sdf{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(34px);opacity:.1}}
+.ring{fill:none;stroke:#FF7A4D;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
+.spwave{animation:jw 3s linear infinite}
+.sp-hint,.sp-end{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s;pointer-events:none}
+.sp-hint.on,.sp-end.on{opacity:1;transform:none}
+.sp-end.on{pointer-events:auto}
+.sp-hint{margin:6px 0 0;color:#FFB199;font-weight:500}
+.sp-end{min-height:110px;margin-top:6px}
+.sp-end h2{font-size:clamp(26px,5vw,38px);margin:0 0 10px;color:#7DF0FA}
+.rp{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;border:2px solid var(--aq);border-radius:50%;pointer-events:none;z-index:120;animation:rpl .8s ease-out forwards}
+@keyframes rpl{to{transform:scale(7);opacity:0}}
+.rn{position:fixed;top:-24px;width:10px;height:16px;border-radius:50%/60% 60% 40% 40%;background:var(--aq);z-index:60;pointer-events:none;animation:rainfall 1.6s linear forwards}
+@keyframes rainfall{to{transform:translateY(112vh)}}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:90;transform:translate(-50%,30px);opacity:0;padding:12px 22px;border-radius:999px;background:var(--aq);color:#04121C;font-weight:600;transition:opacity .4s,transform .4s;pointer-events:none;text-align:center;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.cue{position:absolute;bottom:130px;left:50%;width:26px;height:42px;margin-left:-13px;border:2px solid #7DF0FA;border-radius:14px;z-index:2;opacity:.8}
+.cue i{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#7DF0FA;animation:cue 1.6s infinite}
+@keyframes cue{60%{transform:translateY(14px);opacity:0}}
+.tank{position:sticky;top:90px;height:auto;overflow:visible;padding:22px;text-align:center}
+.jr{display:flex;align-items:center;justify-content:center;gap:16px}
+.jug{width:100px;height:auto;flex:none}
+.big{text-align:start}
+.big strong{display:block;font:700 56px/1.1 "Readex Pro",sans-serif}
+.big span{font-size:15px;color:var(--mu)}
+.eq{margin:8px 0 0;font-size:16px}
+.eq strong{color:var(--aq);font-weight:700}
+.jwave{animation:jw 2.4s linear infinite}
+@keyframes jw{to{transform:translateX(-40px)}}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.day{position:relative;overflow:hidden;text-align:start;padding:16px;min-height:132px;border-radius:18px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:400 15px/1.7 "Readex Pro",sans-serif;cursor:pointer;transition:border-color .3s,transform .3s}
+.day:hover{transform:translateY(-4px)}
+.day:before{content:"";position:absolute;inset:auto 0 0 0;height:0;background:var(--aq);opacity:.28;transition:height .7s cubic-bezier(.2,.8,.2,1)}
+.day.done:before{height:100%}
+.day.done{border-color:var(--aq)}
+.day b{display:block;position:relative;font:700 28px "Readex Pro",sans-serif;color:var(--aq)}
+.day span{position:relative}
+.dbar{height:8px;border-radius:99px;background:var(--ln);overflow:hidden;margin:22px 0 8px}
+.dbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--aq),#1E7FB8);transition:width .6s}
+.pl rect{fill:var(--card);stroke:var(--ln)}
+.dp{fill:#4FC3F7;transform-box:fill-box;animation:dfall 1.5s ease-in infinite}
+@keyframes dfall{0%{transform:translateY(0);opacity:0}15%{opacity:1}90%{opacity:1}100%{transform:translateY(24px);opacity:0}}
+.shw,.arc{animation:dash 1s linear infinite}
+.arc{stroke-dasharray:7 6}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.sim{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.sim button{padding:10px 20px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:500 15px "Readex Pro",sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.sim button[aria-pressed=true]{background:var(--aq);color:#04121C;border-color:var(--aq)}
+.vd{min-height:3.8em;font-weight:500;margin:8px 0 22px}
+.vd.leak{color:var(--co);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{padding:8px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--card);font-size:15px}
+#dsvg .flow{stroke:#4FC3F7;stroke-width:8;stroke-dasharray:14 12;stroke-linecap:round;opacity:0;animation:dsh .8s linear infinite;transition:opacity .4s}
+@keyframes dsh{to{stroke-dashoffset:-26}}
+#dsvg.s-use .flow{opacity:1}
+#dsvg.s-leak .flow{opacity:.6;stroke-dasharray:3 23;animation-duration:2.4s}
+#led{transition:fill .3s;fill:#66BB6A}
+#dsvg.s-use #led{fill:#42A5F5}
+#dsvg.s-leak #led{fill:#FF5252;animation:blink .6s infinite}
+@keyframes blink{50%{opacity:.25}}
+#dsvg .wv{opacity:0}
+#dsvg.s-leak .wv{opacity:1;animation:blink .6s infinite}
+
+a.stat{display:block;color:inherit;text-decoration:none;transition:transform .35s,border-color .35s}
+a.stat:hover,a.stat:focus-visible{transform:translateY(-6px);border-color:var(--aq)}
+.src{display:block;margin-top:12px;font-size:13px;color:var(--aq);font-weight:500}
+.how-btn{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:8px 18px;border-radius:999px;border:1px solid var(--aq);background:transparent;color:var(--aq);font:500 14px "Readex Pro",sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.how-btn:hover,.how-btn[aria-expanded=true]{background:var(--aq);color:#04121C}
+.how{display:grid;grid-template-rows:0fr;visibility:hidden;margin-bottom:0;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),margin .5s,visibility 0s .5s}
+.how.open{grid-template-rows:1fr;visibility:visible;margin-bottom:28px;transition-delay:0s}
+.how>div{overflow:hidden}
+.how .in2{padding:22px;border:1px solid var(--ln);border-radius:18px;background:var(--card);font-size:15.5px;line-height:1.9}
+.how h3{font-size:19px;margin:0 0 6px}
+.how ol{margin:8px 0 14px;padding-inline-start:22px}
+.how a,.refs a,.inl{color:var(--aq);text-underline-offset:3px}
+.refs{list-style:none;padding:0;margin:0}
+.refs li{padding:16px 0;border-top:1px solid var(--ln)}
+.refs li:first-child{border-top:0}
+.refs a{font-weight:600;font-size:18px}
+.refs span{display:block;color:var(--mu);font-size:15px;line-height:1.8;margin-top:2px}
+footer{padding:40px 0 60px;text-align:center;color:var(--mu);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+.mq{direction:ltr}.mq-track{will-change:transform}
+.sp-sw{display:grid;justify-items:center}.sp-sw>*{grid-area:1/1}
+.sp-begin{transition:opacity .4s}.sp-begin .btn{font-size:26px;padding:16px 64px}
+#splash.go .sp-begin{opacity:0;pointer-events:none}
+#splash:not(.go) .sdp{display:none}#splash:not(.go) .spwave,#splash:not(.go) .ring{animation-play-state:paused}
+</style>
+</head>
+<body>
+<noscript><style>#splash{display:none}</style></noscript>
+<div id="splash" role="dialog" aria-label="Qatra">
+<div class="sp-top"><button class="sp-pill" id="spl" type="button"></button><button class="sp-pill" id="spsnd" type="button" aria-pressed="false">🔇</button><button class="sp-pill" id="spskip" type="button" data-en="Skip">تخطّي</button></div>
+<p class="sp-k" data-en="Egypt's share of water per person, per year (m³)">نصيب المصري من المية في السنة (م³)</p>
+<a id="spn" class="sp-num" href="https://english.ahram.org.eg/News/580828.aspx#:~:text=473%20cubic%20metres" target="_blank" rel="noopener noreferrer">2000</a>
+<p class="sp-cap" id="spcap"></p>
+<svg id="spsvg" class="sp-jug" viewBox="0 0 320 300" role="img" aria-label="Water jug">
+<defs><clipPath id="spc"><path d="M92 46Q92 24 114 24H206Q228 24 228 46V228Q228 258 198 258H122Q92 258 92 228Z"/></clipPath>
+<linearGradient id="spw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF0FA"/><stop offset="1" stop-color="#1E7FB8"/></linearGradient>
+<linearGradient id="spm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AA7B0"/><stop offset=".5" stop-color="#E6EDF1"/><stop offset="1" stop-color="#7F8E99"/></linearGradient></defs>
+<rect x="60" y="262" width="200" height="10" rx="5" fill="#0A2A3d" stroke="#1E6A8A"/>
+<path d="M92 46Q92 24 114 24H206Q228 24 228 46V228Q228 258 198 258H122Q92 258 92 228Z" fill="#ffffff10"/>
+<g clip-path="url(#spc)"><g id="spw"><rect x="80" y="30" width="160" height="240" fill="url(#spw2)"/><path class="spwave" d="M60 30q10-8 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V44H60Z" fill="#7DF0FA" opacity=".55"/></g></g>
+<g stroke-width="2" stroke-dasharray="5 4"><line x1="92" x2="228" y1="144" y2="144" stroke="#FFD54F"/><line x1="92" x2="228" y1="201" y2="201" stroke="#FF7A4D"/></g>
+<text x="84" y="149" text-anchor="end" fill="#FFD54F">1000</text><text x="84" y="206" text-anchor="end" fill="#FF8A66">500</text>
+<path d="M92 46Q92 24 114 24H206Q228 24 228 46V228Q228 258 198 258H122Q92 258 92 228Z" fill="none" stroke="#3DD9E8" stroke-width="3"/>
+<rect x="130" y="12" width="60" height="12" rx="4" fill="#3DD9E8"/>
+<rect x="226" y="214" width="46" height="18" rx="7" fill="url(#spm)"/><rect x="258" y="228" width="16" height="22" rx="5" fill="url(#spm)"/><rect x="250" y="204" width="6" height="12" fill="#9AA7B0"/>
+<g id="spH"><rect x="236" y="197" width="34" height="9" rx="4.5" fill="#FF7A4D"/></g>
+<circle class="sdp" cx="266" cy="256" r="4"/><circle class="sdp" cx="266" cy="256" r="4" style="animation-delay:.5s"/>
+<circle class="ring" cx="253" cy="201" r="14"/>
+<circle id="spHit" cx="252" cy="222" r="36" fill="transparent" tabindex="0" role="button" style="cursor:pointer"/>
+</svg>
+<div class="sp-sw"><p class="sp-hint" id="sphint" data-en="Close the tap yourself: tap it">اقفل الحنفية بإيدك: دوس عليها</p><div class="sp-begin"><button class="btn" id="spstart" type="button" data-en="Start">ابدأ</button></div></div>
+<div class="sp-end" id="spend"><h2 data-en="Every drop counts">كل قطرة بتفرق</h2><button class="btn" id="spgo" type="button" data-en="Enter the site">ادخل الموقع</button></div>
+</div>
+<div id="toast" role="status"></div>
+<div id="gauge" aria-hidden="true"><i></i></div>
+
+<div class="bar">
+<button class="burger" id="bg" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+<a class="brand" href="#top"><svg class="logo" viewBox="0 0 32 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF0FA"/><stop offset="1" stop-color="#1E7FB8"/></linearGradient></defs><path d="M16 2C16 2 3 17 3 26a13 13 0 0 0 26 0C29 17 16 2 16 2Z" fill="url(#lg)"/><path d="M7 27q4.5-4 9 0t9 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/></svg><b data-en="Qatra">قطرة</b></a>
+<span></span>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+<div class="bk" id="bk"></div>
+<aside class="pn" role="dialog" aria-label="القائمة">
+<button class="x" id="cl" type="button" aria-label="إغلاق">✕</button>
+<div class="ml">
+<a href="#top" data-en="Home">الرئيسية</a>
+<a href="#facts" data-en="Numbers">الأرقام</a>
+<a href="#journey" data-en="Water's journey">رحلة المية</a>
+<a href="#calc" data-en="Savings calculator">حاسبة التوفير</a>
+<a href="#house" data-en="Where water is lost">فين بتضيع المية</a>
+<a href="#challenge" data-en="7-day challenge">تحدّي 7 أيام</a>
+<a href="#detect" data-en="Leak-detection prototype">مجسّم كشف التسريب</a>
+<a href="#tips" data-en="Tips">نصايح</a>
+<a href="#water" data-en="Water sources">مصادر المياه</a>
+<a href="#ground" data-en="Groundwater">المياه الجوفية</a>
+<a href="#myth" data-en="Myths and facts">خرافات وحقايق</a>
+<a href="#pledge" data-en="Pledge">التعهد</a>
+<a href="#sources" data-en="References">المراجع</a>
+</div>
+<p class="lb" data-en="Language">اللغة</p>
+<div class="sw"><button type="button" data-lang="ar" aria-pressed="true">العربية</button><button type="button" data-lang="en" aria-pressed="false">English</button></div>
+<p class="lb" style="margin-top:18px" data-en="Look and sound">المظهر والصوت</p>
+<div class="sw2"><button type="button" data-theme-set="light" aria-pressed="false" data-en="Light">فاتح</button><button type="button" data-theme-set="dark" aria-pressed="false" data-en="Dark">داكن</button></div>
+<div class="sw2"><button type="button" id="sndb" aria-pressed="false"></button></div>
+</aside>
+</div>
+
+<header class="hero" id="top">
+<div class="drops" id="drops" aria-hidden="true"></div>
+<div class="wrap">
+<h1 data-en="Qatra">قطرة</h1>
+<h2 data-en="Every drop counts">كل نقطة بتفرق</h2>
+<p data-en="Water is life, and we use it faster than it renews. Learn how to protect every drop with simple steps at home.">المية هي الحياة، وبنصرفها أسرع من ما بتتجدد. اكتشف هنا إزاي تحافظ على كل قطرة بخطوات بسيطة من بيتك.</p>
+<a class="btn" href="#calc" data-en="See how much you can save">احسب كام هتوفر</a>
+
+</div>
+<div class="cue" aria-hidden="true"><i></i></div>
+<svg class="waves b" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q90 10 180 60 T360 60 T540 60 T720 60 T900 60 T1080 60 T1260 60 T1440 60 V120 H0Z" fill="#3DD9E8"/></svg>
+<svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q120 20 240 70 T480 70 T720 70 T960 70 T1200 70 T1440 70 V120 H0Z" fill="var(--bg)"/></svg>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mq-track"><div class="mq-set" id="mqs">
+<span data-en="Every drop counts">كل نقطة بتفرق</span><span data-en="Close the tap">اقفل الحنفية</span><span data-en="Fix the leak">صلّح التسريب</span><span data-en="Save the Nile's water">وفّر مية النيل</span><span data-en="A drop today shapes tomorrow">قطرة النهارده تفرق بكرة</span><span data-en="A shorter shower helps">الدش القصير بيفرق</span><span data-en="Sweep, don't hose">اكنس بدل ما ترش</span><span data-en="Water in the early morning">اسقي بدري الصبح</span><span data-en="Replace the toilet flapper">غيّر فلابر السيفون</span><span data-en="Every liter counts">كل لتر محسوب</span><span data-en="Start at home">ابدأ من بيتك</span><span data-en="Report any leak">بلّغ عن أي تسريب</span>
+</div></div></div>
+
+<main>
+<section id="facts"><div class="wrap">
+<h2 class="rv" data-en="The numbers speak">الأرقام بتتكلم</h2>
+<p class="sub rv" data-en="Tap any card to open the source the number came from.">اضغط على أي كارت يفتحلك المصدر اللي الرقم جاي منه.</p>
+<div class="stats">
+<a class="stat rv" href="https://www.usgs.gov/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener noreferrer"><b data-n="2.5" data-d="1">0</b>%<p data-en="of Earth's water is fresh. Over two-thirds of that is locked in ice and about 30% is groundwater.">بس من مياه الأرض مية عذبة. أكتر من ثلثيها متجمد في الجليد، وحوالي 30% منها جوفية.</p><span class="src" data-en="Source: USGS ↗">المصدر: USGS ↗</span></a>
+<a class="stat rv" style="--d:.1s" href="https://english.ahram.org.eg/News/580828.aspx#:~:text=supplies%2098%20percent" target="_blank" rel="noopener noreferrer"><b data-n="98">0</b>%<p data-en="of Egypt's renewable water resources come from the Nile, according to the irrigation minister.">من موارد مصر المائية المتجددة بتيجي من النيل، حسب وزير الري.</p><span class="src" data-en="Source: Ahram Online (minister, Oct 2026) ↗">المصدر: الأهرام أونلاين (وزير الري، أكتوبر 2026) ↗</span></a>
+<a class="stat rv" style="--d:.2s" href="https://english.ahram.org.eg/News/580828.aspx#:~:text=473%20cubic%20metres" target="_blank" rel="noopener noreferrer"><b data-n="473">0</b><p data-en="cubic meters per person per year: below the 'absolute scarcity' line (500) and less than half the 'water poverty' line (1,000).">متر مكعب للفرد في السنة: أقل من حد "الندرة المطلقة" (500) وأقل من نصف حد "الفقر المائي" (1000).</p><span class="src" data-en="Source: Ahram Online (minister, Oct 2026) ↗">المصدر: الأهرام أونلاين (وزير الري، أكتوبر 2026) ↗</span></a>
+<a class="stat rv" style="--d:.3s" href="https://english.ahram.org.eg/News/560728.aspx#:~:text=68.1%20bcm%20for%20agriculture" target="_blank" rel="noopener noreferrer"><b data-n="77">0</b>%<p data-en="of Egypt's water demand goes to agriculture: 68.1 of 88.55 billion m³ a year.">تقريبًا من الطلب على المياه في مصر للزراعة: 68.1 من 88.55 مليار م³ في السنة.</p><span class="src" data-en="Source: Ahram Online (minister, Jan 2026) ↗">المصدر: الأهرام أونلاين (وزير الري، يناير 2026) ↗</span></a>
+</div>
+<p class="note rv" data-en="Figures come from official statements and international bodies and may be updated over time.">الأرقام من تصريحات رسمية وجهات دولية، وممكن تتحدّث مع الوقت.</p>
+</div></section>
+
+<section id="journey" class="alt"><div class="wrap">
+<h2 class="rv" data-en="The journey of water to your home">رحلة المية لحد بيتك</h2>
+<p class="sub rv" data-en="Before a drop reaches your tap, it goes through stages that all cost effort and energy.">قبل ما النقطة توصل لحنفيتك، بتعدّي بمراحل كلها بتكلّف مجهود وطاقة.</p>
+<ol class="path">
+<li class="rv"><em>1</em><h3 data-en="The Nile">النيل</h3><p data-en="The main source. Raw water is pumped from it by intake stations.">المصدر الرئيسي. المية الخام بتتسحب منه عن طريق محطات السحب.</p></li>
+<li class="rv"><em>2</em><h3 data-en="Treatment plant">محطة المعالجة</h3><p data-en="The water is filtered and disinfected to be safe to drink, which costs electricity and chemicals.">المية بتترشّح وتتعقّم عشان تبقى صالحة للشرب، وده بيكلّف كهربا ومواد.</p></li>
+<li class="rv"><em>3</em><h3 data-en="Pipes and network">الشبكة والمواسير</h3><p data-en="It is distributed to neighborhoods, and some is lost to leaks before arriving.">المية بتتوزّع على الأحياء، وجزء منها بيضيع من التسريبات قبل ما يوصل.</p></li>
+<li class="rv"><em>4</em><h3 data-en="Your home">بيتك</h3><p data-en="Here it is your call: use it wisely or let it go to waste.">هنا القرار قرارك: تستخدمها بوعي ولا تسيبها تضيع.</p></li>
+<li class="rv"><em>5</em><h3 data-en="Drainage and treatment">الصرف والمعالجة</h3><p data-en="It goes to the sewer, and every liter you save eases the load on these plants too.">المية بتروح للصرف، وكل لتر بتوفّره بيقلّل الحمل على المحطات دي كمان.</p></li>
+</ol>
+</div></section>
+
+<section id="calc"><div class="wrap">
+<h2 class="rv" data-en="Calculate how many liters you'll save">احسب كام لتر هتوفر</h2>
+<p class="sub rv" data-en="Tick the habits you'll commit to and watch the jug fill.">علّم على العادات اللي هتلتزم بيها وشوف الجالون بيتملي.</p>
+<button class="how-btn rv" id="howb" type="button" aria-expanded="false" aria-controls="how"><span aria-hidden="true">ⓘ</span><span data-en="How is it calculated?">إزاي بنحسب؟</span></button>
+<div class="how" id="how"><div><div class="in2">
+<h3 data-en="The math, step by step">الحسبة خطوة بخطوة</h3>
+<ol>
+<li data-en="Each habit has a liters-per-day figure from the US EPA, converting 1 gallon to 3.785 liters.">كل عادة ليها رقم لترات في اليوم من وكالة حماية البيئة الأمريكية (EPA)، بعد تحويل الجالون لـ 3.785 لتر.</li>
+<li data-en="Tick habits and the figures add up: that is your daily total.">لما تعلّم على عاداتك الأرقام بتتجمع، وده إجمالي اليوم.</li>
+<li data-en="Monthly total = daily total × 30 days.">الإجمالي الشهري = إجمالي اليوم × 30 يوم.</li>
+<li data-en="The jug fills up to 335 liters, the sum of all habits.">الجالون بيتملي لحد 335 لتر، وده مجموع كل العادات.</li>
+<li data-en="A jerrycan is 20 liters, so jerrycans = monthly total ÷ 20.">الجركن 20 لتر، يعني عدد الجراكن = الإجمالي الشهري ÷ 20.</li>
+</ol>
+<h3 data-en="Where each figure comes from">الرقم جاي منين؟</h3>
+<ol>
+<li data-en="Turning off the tap while brushing: up to 8 gallons a day (≈ 30 liters). <a href='https://www.epa.gov/watersense/statistics-and-facts#:~:text=8%20gallons%20of%20water%20per%20day' target='_blank' rel='noopener noreferrer'>EPA ↗</a>">قفل الحنفية وقت تنضيف السنان: حتى 8 جالون في اليوم (≈ 30 لتر). <a href="https://www.epa.gov/watersense/statistics-and-facts#:~:text=8%20gallons%20of%20water%20per%20day" target="_blank" rel="noopener noreferrer">EPA ↗</a></li>
+<li data-en="Shorter shower: a standard showerhead uses 2.5 gallons a minute × 5 minutes = 12.5 gallons (≈ 47 liters). <a href='https://www3.epa.gov/watersense/products/showerheads.html#:~:text=2.5%20gallons' target='_blank' rel='noopener noreferrer'>EPA ↗</a>">تقصير الدش: الشاور القياسي 2.5 جالون في الدقيقة × 5 دقايق = 12.5 جالون (≈ 47 لتر). <a href="https://www3.epa.gov/watersense/products/showerheads.html#:~:text=2.5%20gallons" target="_blank" rel="noopener noreferrer">EPA ↗</a></li>
+<li data-en="A tap dripping once a second wastes over 3,000 gallons a year ÷ 365 ≈ 31 liters a day. <a href='https://www.epa.gov/watersense/fix-leak-week#:~:text=one%20drip%20per%20second' target='_blank' rel='noopener noreferrer'>EPA ↗</a>">حنفية بتنقّط نقطة كل ثانية: أكتر من 3,000 جالون في السنة ÷ 365 ≈ 31 لتر في اليوم. <a href="https://www.epa.gov/watersense/fix-leak-week#:~:text=one%20drip%20per%20second" target="_blank" rel="noopener noreferrer">EPA ↗</a></li>
+<li data-en="Big leak: 9% of homes leak 50 gallons a day or more (≈ 189 liters). <a href='https://www.epa.gov/watersense/fix-leak-week#:~:text=nine%20percent%20of%20homes' target='_blank' rel='noopener noreferrer'>EPA ↗</a>">تسريب كبير: 9% من البيوت عندها تسريب 50 جالون في اليوم أو أكتر (≈ 189 لتر). <a href="https://www.epa.gov/watersense/fix-leak-week#:~:text=nine%20percent%20of%20homes" target="_blank" rel="noopener noreferrer">EPA ↗</a></li>
+<li data-en="Washing dishes in a filled sink instead of an open tap saves about 10 gallons (≈ 38 liters) each time. <a href='https://19january2017snapshot.epa.gov/www3/watersense/pubs/indoor.html#:~:text=filling%20the%20sink' target='_blank' rel='noopener noreferrer'>EPA ↗</a>">غسيل الأطباق في حوض متملي بدل الحنفية المفتوحة: بيوفّر حوالي 10 جالون (≈ 38 لتر) في المرة. <a href="https://19january2017snapshot.epa.gov/www3/watersense/pubs/indoor.html#:~:text=filling%20the%20sink" target="_blank" rel="noopener noreferrer">EPA ↗</a></li>
+</ol>
+<p class="note" data-en="These are US figures, and fixtures in Egypt may differ. Treat them as illustrative estimates, not a measurement of your home.">دي أرقام أمريكية والأجهزة في مصر ممكن تختلف، فاعتبرها تقديرات للتوضيح مش قياس لبيتك.</p>
+</div></div></div>
+<div class="calc">
+<div>
+<label class="opt rv"><input type="checkbox" data-l="30"><span data-en="Turn off the tap while brushing your teeth<small>up to 30 liters a day (8 gallons)</small>">أقفل الحنفية وانت بتغسل سنانك<small>حتى 30 لتر في اليوم (8 جالون)</small></span></label>
+<label class="opt rv"><input type="checkbox" data-l="47"><span data-en="Shorten your shower by 5 minutes<small>about 47 liters per shower</small>">قصّر الدش 5 دقايق<small>حوالي 47 لتر في كل دش</small></span></label>
+<label class="opt rv"><input type="checkbox" data-l="31"><span data-en="Fix any dripping tap<small>about 31 liters a day per tap</small>">صلّح أي حنفية بتنقّط<small>حوالي 31 لتر في اليوم لكل حنفية</small></span></label>
+<label class="opt rv"><input type="checkbox" data-l="189"><span data-en="Fix a big leak (like a running toilet)<small>about 189 liters a day if you have a leak this size</small>">صلّح تسريب كبير (زي سيفون بيسرّب)<small>حوالي 189 لتر في اليوم لو عندك تسريب بالحجم ده</small></span></label>
+<label class="opt rv"><input type="checkbox" data-l="38"><span data-en="Wash dishes in a filled sink, not under a running tap<small>about 38 liters each time</small>">اغسل الأطباق في حوض متملي بدل الحنفية المفتوحة<small>حوالي 38 لتر في المرة</small></span></label>
+</div>
+<div class="tank rv" aria-live="polite">
+<div class="jr"><svg class="jug" viewBox="0 0 130 170" aria-hidden="true"><defs><clipPath id="jc"><path d="M34 44Q34 32 46 30V18H84V30Q96 32 96 44V148Q96 160 84 160H46Q34 160 34 148Z"/></clipPath><linearGradient id="jw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF0FA"/><stop offset="1" stop-color="#1E7FB8"/></linearGradient></defs>
+<g clip-path="url(#jc)"><g id="jfill" style="transform:translateY(130px);transition:transform 1s cubic-bezier(.2,.8,.2,1)"><rect x="30" y="30" width="70" height="140" fill="url(#jw)"/><path class="jwave" d="M20 30q10-7 20 0t20 0t20 0t20 0t20 0t20 0V40H20Z" fill="#7DF0FA" opacity=".6"/></g></g>
+<path d="M34 44Q34 32 46 30V18H84V30Q96 32 96 44V148Q96 160 84 160H46Q34 160 34 148Z" fill="none" stroke="var(--aq)" stroke-width="3"/>
+<rect x="48" y="8" width="34" height="11" rx="3" fill="var(--aq)"/>
+<path d="M96 56Q122 56 122 84Q122 112 96 112" fill="none" stroke="var(--aq)" stroke-width="3"/>
+<path d="M34 80h9M34 110h9M34 140h9" stroke="var(--aq)" stroke-width="2" opacity=".7"/></svg>
+<div class="big"><strong id="day">0</strong><span data-en="liters per day">لتر في اليوم</span></div></div>
+<p class="eq"><strong id="gal">0</strong> <span data-en="gallons a day">جالون في اليوم</span></p>
+<p class="eq"><strong id="month">0</strong> <span data-en="liters a month">لتر في الشهر</span></p>
+<p class="note" id="jar"></p><p class="note" id="bot"></p>
+</div>
+</div>
+<p class="note" data-en="Estimates for illustration; actual numbers vary from home to home.">تقديرات للتوضيح، والرقم الفعلي بيختلف من بيت لبيت.</p>
+</div></section>
+
+<section id="challenge"><div class="wrap">
+<h2 class="rv" data-en="The 7-day challenge">تحدّي 7 أيام</h2>
+<p class="sub rv" data-en="One simple habit a day. Tap a card when you finish it. Your progress stays saved on this device.">عادة بسيطة كل يوم. دوس على الكارت لما تخلّصها، وتقدّمك بيفضل محفوظ على جهازك.</p>
+<div class="days rv" id="days"></div>
+<div class="dbar" aria-hidden="true"><i id="dbar"></i></div>
+<p class="note" id="dprog" aria-live="polite"></p>
+</div></section>
+
+<section id="house" class="alt"><div class="wrap">
+<h2 class="rv" data-en="Where is water lost in your home?">فين بتضيع المية في بيتك؟</h2>
+<p class="sub rv" data-en="These orange dots are where water is most often wasted without us noticing.">النقط البرتقالية دي أكتر أماكن بيحصل فيها هدر من غير ما نلاحظ.</p>
+<svg class="fig rv" viewBox="0 0 560 330" role="img" aria-label="House">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3F4"/><stop offset="1" stop-color="#E6F7FF"/></linearGradient>
+<linearGradient id="grs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62C26A"/><stop offset="1" stop-color="#2E7D32"/></linearGradient>
+<linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8623F"/><stop offset="1" stop-color="#9C3F28"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AA7B0"/><stop offset=".5" stop-color="#E6EDF1"/><stop offset="1" stop-color="#8795A0"/></linearGradient>
+</defs>
+<rect width="560" height="330" rx="18" fill="url(#sky)"/>
+<circle cx="500" cy="48" r="22" fill="#FFE08A"/>
+<g fill="#fff" opacity=".92"><ellipse cx="90" cy="46" rx="34" ry="12"/><ellipse cx="116" cy="38" rx="24" ry="14"/><ellipse cx="66" cy="40" rx="20" ry="10"/><ellipse cx="380" cy="70" rx="30" ry="10"/><ellipse cx="402" cy="62" rx="20" ry="11"/></g>
+<path d="M0 262Q140 244 280 258T560 250V330H0Z" fill="url(#grs)"/>
+<path d="M8 294l3-9 3 9M30 288l3-9 3 9M52 282l3-9 3 9M74 316l3-9 3 9M96 310l3-9 3 9M118 304l3-9 3 9M140 298l3-9 3 9M162 292l3-9 3 9M184 286l3-9 3 9M206 280l3-9 3 9M228 314l3-9 3 9M250 308l3-9 3 9M272 302l3-9 3 9M294 296l3-9 3 9M316 290l3-9 3 9M338 284l3-9 3 9M360 278l3-9 3 9M382 312l3-9 3 9M404 306l3-9 3 9M426 300l3-9 3 9M448 294l3-9 3 9M470 288l3-9 3 9M492 282l3-9 3 9M514 316l3-9 3 9M536 310l3-9 3 9" stroke="#1B5E20" stroke-width="2" fill="none" opacity=".45"/>
+<rect x="513" y="206" width="14" height="62" fill="#6D4C41"/><circle cx="520" cy="190" r="34" fill="#388E3C"/><circle cx="494" cy="208" r="24" fill="#388E3C"/><circle cx="546" cy="208" r="24" fill="#388E3C"/><circle cx="510" cy="180" r="16" fill="#66BB6A" opacity=".6"/>
+<ellipse cx="34" cy="268" rx="30" ry="18" fill="#2E7D32"/><ellipse cx="28" cy="262" rx="14" ry="9" fill="#43A047"/><ellipse cx="62" cy="278" rx="22" ry="13" fill="#388E3C"/>
+<path d="M150 300v9" stroke="#1B5E20" stroke-width="2"/><circle cx="150" cy="300" r="4.5" fill="#F06292"/><circle cx="150" cy="300" r="1.6" fill="#FFB300"/><path d="M178 306v9" stroke="#1B5E20" stroke-width="2"/><circle cx="178" cy="306" r="4.5" fill="#FFD54F"/><circle cx="178" cy="306" r="1.6" fill="#FFB300"/><path d="M258 302v9" stroke="#1B5E20" stroke-width="2"/><circle cx="258" cy="302" r="4.5" fill="#BA68C8"/><circle cx="258" cy="302" r="1.6" fill="#FFB300"/><path d="M290 308v9" stroke="#1B5E20" stroke-width="2"/><circle cx="290" cy="308" r="4.5" fill="#FFD54F"/><circle cx="290" cy="308" r="1.6" fill="#FFB300"/><path d="M330 300v9" stroke="#1B5E20" stroke-width="2"/><circle cx="330" cy="300" r="4.5" fill="#F06292"/><circle cx="330" cy="300" r="1.6" fill="#FFB300"/><path d="M372 304v9" stroke="#1B5E20" stroke-width="2"/><circle cx="372" cy="304" r="4.5" fill="#FFFFFF"/><circle cx="372" cy="304" r="1.6" fill="#FFB300"/><path d="M402 302v9" stroke="#1B5E20" stroke-width="2"/><circle cx="402" cy="302" r="4.5" fill="#FFD54F"/><circle cx="402" cy="302" r="1.6" fill="#FFB300"/><path d="M446 296v9" stroke="#1B5E20" stroke-width="2"/><circle cx="446" cy="296" r="4.5" fill="#F06292"/><circle cx="446" cy="296" r="1.6" fill="#FFB300"/><path d="M470 302v9" stroke="#1B5E20" stroke-width="2"/><circle cx="470" cy="302" r="4.5" fill="#BA68C8"/><circle cx="470" cy="302" r="1.6" fill="#FFB300"/><path d="M500 296v9" stroke="#1B5E20" stroke-width="2"/><circle cx="500" cy="296" r="4.5" fill="#FFD54F"/><circle cx="500" cy="296" r="1.6" fill="#FFB300"/>
+<rect x="290" y="64" width="22" height="40" fill="#8D4A36"/>
+<polygon points="58,134 210,48 362,134" fill="url(#rf)"/><path d="M58 134L210 48L362 134" fill="none" stroke="#7A2F1D" stroke-width="3" stroke-linejoin="round"/>
+<rect x="70" y="132" width="280" height="130" fill="#F7F1E8" stroke="#5B7C8D" stroke-width="3"/>
+<line x1="210" y1="132" x2="210" y2="262" stroke="#5B7C8D" stroke-width="3"/>
+<rect x="62" y="262" width="296" height="8" rx="3" fill="#7A8A94"/>
+<rect x="82" y="152" width="44" height="36" fill="#BFE6F7" stroke="#5B7C8D" stroke-width="2.5"/><path d="M104 152V188M82 170H126" stroke="#5B7C8D" stroke-width="2"/>
+<rect x="84" y="222" width="122" height="40" fill="#8D6E63"/><rect x="80" y="214" width="132" height="8" rx="2" fill="url(#mt)"/>
+<rect x="133" y="206" width="12" height="8" fill="#78909C"/>
+<path d="M139 206V188Q139 178 150 178H152Q158 178 158 186V190" stroke="#90A4AE" stroke-width="7" stroke-linecap="round" fill="none"/>
+<circle class="dp" cx="158" cy="196" r="3.2" style="animation-delay:0s"/><circle class="dp" cx="158" cy="196" r="3.2" style="animation-delay:0.75s"/>
+<rect x="236" y="190" width="30" height="32" rx="4" fill="#FAFAFA" stroke="#B0BEC5" stroke-width="2"/>
+<path d="M230 224H274Q276 244 258 248V258H246V248Q228 244 230 224Z" fill="#FAFAFA" stroke="#B0BEC5" stroke-width="2"/>
+<circle class="dp" cx="240" cy="250" r="3.2" style="animation-delay:0.2s"/><circle class="dp" cx="240" cy="250" r="3.2" style="animation-delay:0.95s"/>
+<path d="M334 134V160Q334 168 324 168H312" stroke="#90A4AE" stroke-width="6" stroke-linecap="round" fill="none"/>
+<ellipse cx="302" cy="172" rx="16" ry="7" fill="#B0BEC5" transform="rotate(-12 302 172)"/>
+<path class="shw" d="M290 182v66M296 184v64M302 184v64M308 184v64M314 182v66" stroke="#4FC3F7" stroke-width="2.5" stroke-dasharray="6 8" opacity=".85"/>
+<rect x="280" y="252" width="48" height="8" rx="3" fill="#CFD8DC"/>
+<path d="M70 282H350" stroke="#78909C" stroke-width="7" stroke-linecap="round"/><path d="M70 282H350" stroke="#B0BEC5" stroke-width="2" stroke-dasharray="10 8"/>
+<ellipse cx="210" cy="302" rx="30" ry="6" fill="#1B5E20" opacity=".45"/>
+<circle class="dp" cx="210" cy="288" r="3.2" style="animation-delay:0.1s"/><circle class="dp" cx="210" cy="288" r="3.2" style="animation-delay:0.85s"/>
+<path d="M350 256Q372 284 396 272T426 264" stroke="#F57C00" stroke-width="5" stroke-linecap="round" fill="none"/>
+<rect x="424" y="259" width="12" height="8" rx="2" fill="#5D4037"/>
+<path class="arc" d="M438 262Q462 232 488 270" stroke="#4FC3F7" stroke-width="3" fill="none"/>
+<ellipse cx="490" cy="274" rx="20" ry="4.5" fill="#4FC3F7" opacity=".5"/>
+<circle class="hot" cx="158" cy="192" r="7"/><circle class="hot" cx="240" cy="250" r="7"/><circle class="hot" cx="302" cy="174" r="7"/><circle class="hot" cx="210" cy="282" r="7"/><circle class="hot" cx="430" cy="263" r="7"/>
+<g class="pl"><rect x="84" y="135" width="112" height="22" rx="11"/><text x="140" y="150" text-anchor="middle" data-en="Dripping tap">حنفية بتنقّط</text></g><g class="pl"><rect x="196" y="163" width="112" height="22" rx="11"/><text x="252" y="178" text-anchor="middle" data-en="Leaking toilet">سيفون بيسرّب</text></g><g class="pl"><rect x="260" y="135" width="112" height="22" rx="11"/><text x="316" y="150" text-anchor="middle" data-en="Long shower">دش طويل</text></g><g class="pl"><rect x="154" y="305" width="112" height="22" rx="11"/><text x="210" y="320" text-anchor="middle" data-en="Pipe leak">تسريب ماسورة</text></g><g class="pl"><rect x="354" y="213" width="112" height="22" rx="11"/><text x="410" y="228" text-anchor="middle" data-en="Open hose">خرطوم مفتوح</text></g>
+</svg>
+<p class="rv" style="color:var(--mu)" data-en="The average home loses over 9,300 gallons (about 35,000 liters) a year to leaks. To find a hidden one, read the water meter, wait two hours without using any water, and read it again: if it changed, you probably have a leak. <a class='inl' href='https://www.epa.gov/watersense/fix-leak-week#:~:text=meter%20before%20and%20after' target='_blank' rel='noopener noreferrer'>Source: EPA ↗</a>">متوسط البيت بيضيع من التسريبات أكتر من 9,300 جالون (حوالي 35,000 لتر) في السنة. عشان تكتشف تسريب مخفي، اقرا عدّاد المية، وسيبه ساعتين من غير ما تستخدم أي مية، واقراه تاني: لو اتغيّر يبقى غالبًا في تسريب. <a class="inl" href="https://www.epa.gov/watersense/fix-leak-week#:~:text=meter%20before%20and%20after" target="_blank" rel="noopener noreferrer">المصدر: EPA ↗</a></p>
+</div></section>
+
+<section id="detect"><div class="wrap">
+<h2 class="rv" data-en="The leak-detection prototype">مجسّم كشف التسريب</h2>
+<p class="sub rv" data-en="A preliminary concept: a device that watches the flow in the main pipe and warns you if water moves when nobody should be using it. Similar flow-monitoring devices exist and are covered in this EPA guide: <a class='inl' href='https://www.epa.gov/system/files/documents/2026-02/ws-products-leak-flow-guide.pdf' target='_blank' rel='noopener noreferrer'>EPA guide ↗</a>">تصوّر مبدئي: جهاز بيراقب تدفّق المية في الماسورة الرئيسية، وينبّهك لو المية بتتحرك في وقت المفروض مفيش فيه استخدام. أجهزة مراقبة التدفق زي دي موجودة فعلًا، وبيشرحها دليل EPA ده: <a class="inl" href="https://www.epa.gov/system/files/documents/2026-02/ws-products-leak-flow-guide.pdf" target="_blank" rel="noopener noreferrer">دليل EPA ↗</a></p>
+<div class="sim rv"><button type="button" id="simT" aria-pressed="false"></button><button type="button" id="simL" aria-pressed="false"></button><button type="button" id="simM" aria-pressed="true"></button></div>
+<svg id="dsvg" class="fig rv s-ok" viewBox="0 0 560 220" role="img" aria-label="Leak detection prototype">
+<rect x="14" y="86" width="532" height="30" rx="15" fill="#78909C"/>
+<rect x="14" y="86" width="532" height="9" rx="4.5" fill="#fff" opacity=".18"/>
+<line class="flow" x1="34" y1="104" x2="526" y2="104"/>
+<text x="30" y="76" text-anchor="start" data-en="Main pipe">الماسورة الرئيسية</text>
+<rect x="236" y="54" width="88" height="40" rx="8" fill="#263238" stroke="#3DD9E8" stroke-width="2"/><text x="280" y="79" text-anchor="middle" style="fill:#E8FBFF;font-size:12px" data-en="Flow sensor">حساس التدفق</text>
+<path d="M236 74H204V164H236" fill="none" stroke="#FFC107" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="236" y="138" width="124" height="62" rx="8" fill="#1B5E20" stroke="#81C784" stroke-width="2"/><rect x="250" y="150" width="30" height="22" rx="3" fill="#263238"/><rect x="292" y="150" width="56" height="8" rx="2" fill="#A5D6A7"/><rect x="292" y="164" width="40" height="8" rx="2" fill="#A5D6A7"/><text x="298" y="190" text-anchor="middle" style="fill:#E8FBFF;font-size:12px" data-en="Microcontroller">المتحكم الدقيق</text>
+<path d="M360 168H402" stroke="#FFC107" stroke-width="2.5"/>
+<circle id="led" cx="420" cy="168" r="14" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><text x="420" y="206" text-anchor="middle" data-en="LED">مصباح</text>
+<path d="M468 156h14l16-12v48l-16-12h-14Z" fill="#B0BEC5"/><path class="wv" d="M506 156q10 12 0 24M516 148q16 20 0 40" fill="none" stroke="#FF5252" stroke-width="3" stroke-linecap="round"/><text x="492" y="206" text-anchor="middle" data-en="Buzzer">جرس</text>
+</svg>
+<p class="eq rv"><span data-en="Flow reading:">قراءة التدفق:</span> <strong id="flowv">0.00</strong> <span data-en="L/min (illustrative example)">لتر/دقيقة (مثال توضيحي)</span></p>
+<p class="vd rv" id="vd" aria-live="polite"></p>
+<h3 class="rv" style="margin-top:34px" data-en="How the prototype works">المجسّم بيشتغل إزاي؟</h3>
+<ol class="path">
+<li class="rv"><em>1</em><h3 data-en="Flow sensor">حساس التدفق</h3><p data-en="Mounted on the main pipe, it measures how much water passes.">بيتركّب على الماسورة الرئيسية وبيقيس كمية المية اللي معدّية.</p></li>
+<li class="rv"><em>2</em><h3 data-en="Microcontroller">المتحكم الدقيق</h3><p data-en="It reads the sensor every second and compares it with expected use.">بيقرا الحساس كل ثانية وبيقارنه بالاستخدام المتوقع.</p></li>
+<li class="rv"><em>3</em><h3 data-en="The idea">الفكرة</h3><p data-en="If every tap is closed (at night, say) and the reading is not zero, there is a leak.">لو كل الحنفيات مقفولة (بالليل مثلًا) والقراءة مش صفر، يبقى في تسريب.</p></li>
+<li class="rv"><em>4</em><h3 data-en="The alert">التنبيه</h3><p data-en="An LED and a buzzer warn you, and a phone notification can be added later.">مصباح وجرس بينبّهوك، ومن الممكن نضيف إشعار على الموبايل بعدين.</p></li>
+</ol>
+<ul class="chips rv"><li data-en="Water flow sensor">حساس تدفق مية</li><li data-en="Microcontroller (Arduino or ESP32)">متحكم دقيق (Arduino أو ESP32)</li><li data-en="LED">مصباح LED</li><li data-en="Buzzer">جرس تنبيه</li><li data-en="Power supply">مصدر طاقة</li><li data-en="Pipe model">ماسورة المجسّم</li></ul>
+</div></section>
+
+<section id="tips"><div class="wrap">
+<h2 class="rv" data-en="Tips for every room">نصايح لكل مكان</h2>
+<p class="sub rv" data-en="Pick a place and start with the easiest step.">اختار المكان وابدأ بأسهل خطوة.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="p1" data-en="Bathroom">الحمام</button><button role="tab" aria-selected="false" data-t="p2" data-en="Kitchen">المطبخ</button><button role="tab" aria-selected="false" data-t="p3" data-en="Garden &amp; balcony">الحديقة والبلكونة</button><button role="tab" aria-selected="false" data-t="p4" data-en="Find leaks">اكتشف التسريب</button>
+</div>
+<ul class="panel on" id="p1">
+<li data-en="<b>A shower beats a bathtub.</b> And turn it off while you soap up."><b>الدش أوفر من البانيو.</b> وقفل الدش وانت بتتصبن.</li>
+<li data-en="<b>Test your toilet:</b> put a few drops of food coloring in the tank and wait 10 minutes. If color shows in the bowl, it leaks (flush afterwards so it doesn't stain)."><b>اختبر السيفون:</b> حط كام نقطة لون غذائي في الخزان واستنى 10 دقايق. لو اللون ظهر في الحوض يبقى بيسرّب (نزّل السيفون بعدها عشان اللون ما يبقّعش).</li>
+<li data-en="<b>A water-saving showerhead</b> cuts flow: a standard one uses 2.5 gallons a minute, a WaterSense one no more than 2."><b>رشاش موفّر</b> بيقلل التصريف: الشاور القياسي 2.5 جالون في الدقيقة، والموفّر ما يزيدش عن 2.</li>
+<li data-en="<b>Turn off the tap</b> while brushing your teeth and shaving."><b>أقفل الحنفية</b> وقت تنضيف السنان والحلاقة.</li>
+</ul>
+<ul class="panel" id="p2">
+<li data-en="<b>Wash vegetables in a bowl</b> and reuse that water on your plants."><b>اغسل الخضار في وعاء</b> واستخدم المية بعدها في ري النباتات.</li>
+<li data-en="<b>Wash dishes in a filled sink:</b> an open tap can use up to 20 gallons (about 76 liters); a filled sink saves roughly half."><b>اغسل الأطباق في حوض متملي:</b> الحنفية المفتوحة ممكن تصرف لحد 20 جالون (حوالي 76 لتر)، والحوض بيوفّر حوالي نصفها.</li>
+<li data-en="<b>Run the dishwasher full</b> and skip pre-rinsing: it can save up to 10 gallons a load."><b>شغّل غسالة الأطباق وهي مليانة</b> وماتشطفش قبلها: ممكن توفّر لحد 10 جالون في الحمولة.</li>
+<li data-en="<b>Keep a jug in the fridge</b> instead of running the tap until it gets cold."><b>اشرب من إبريق في التلاجة</b> بدل ما تسيب الحنفية لحد ما تبرد.</li>
+</ul>
+<ul class="panel" id="p3">
+<li data-en="<b>Water early morning or after sunset</b> so it doesn't evaporate."><b>اسقي بدري الصبح أو بعد المغرب</b> عشان المية ماتتبخرش.</li>
+<li data-en="<b>Drip irrigation</b> delivers water straight to the roots."><b>الري بالتنقيط</b> بيوصّل المية للجذور مباشرة.</li>
+<li data-en="<b>Collect AC water</b> or vegetable-washing water and use it on plants."><b>اجمع مية التكييف</b> أو مية غسيل الخضار واستخدمها في الزرع.</li>
+<li data-en="<b>Sweep with a broom</b> instead of hosing the sidewalk: a hose runs 3 to 5 gallons a minute."><b>اكنس بمقشة</b> بدل ما ترش الرصيف بالخرطوم: الخرطوم بيصرف 3 لـ 5 جالون في الدقيقة.</li>
+</ul>
+<ul class="panel" id="p4">
+<li data-en="<b>Read your water meter,</b> wait two hours without using any water, then read it again."><b>اقرا عدّاد المية،</b> وسيبه ساعتين من غير ما تستخدم أي مية، واقراه تاني.</li>
+<li data-en="<b>If the number changed,</b> you probably have a leak somewhere."><b>لو الرقم اتغيّر،</b> يبقى غالبًا في تسريب في مكان ما.</li>
+<li data-en="<b>Replace the toilet flapper</b> at least every five years: a worn one can leak thousands of gallons a year."><b>غيّر فلابر (جوان) السيفون</b> كل 5 سنين على الأقل: الفلابر القديم ممكن يسرّب آلاف الجالونات في السنة.</li>
+<li data-en="<b>Check tap connections</b> and under sinks for dampness or wet spots."><b>افحص وصلات الحنفيات</b> وتحت الأحواض بحثًا عن رطوبة أو بلل.</li>
+</ul>
+</div></section>
+
+<section id="water" class="alt"><div class="wrap">
+<h2 class="rv" data-en="Water sources in Egypt">مصادر المياه في مصر</h2>
+<p class="sub rv" data-en="Renewable resources are about 65.35 billion m³ a year against demand of 88.55 billion. Reuse closes the difference. Tap a card for the source.">الموارد المتجددة حوالي 65.35 مليار م³ في السنة والطلب 88.55 مليار، وإعادة الاستخدام بتسد الفرق. اضغط على أي كارت يفتحلك المصدر.</p>
+<div class="stats">
+<a class="stat rv" style="--d:0s" href="https://english.ahram.org.eg/News/560728.aspx#:~:text=55.5%20bcm%20share" target="_blank" rel="noopener noreferrer"><b class="sm" data-en="The Nile">نهر النيل</b><p data-en="55.5 billion m³ a year: Egypt's share of the Nile, roughly fixed.">55.5 مليار م³ في السنة: حصة مصر من النيل، وهي ثابتة تقريبًا.</p><span class="src" data-en="Source: Ahram Online (minister, Jan 2026) ↗">المصدر: الأهرام أونلاين (وزير الري، يناير 2026) ↗</span></a>
+<a class="stat rv" style="--d:0.1s" href="https://english.ahram.org.eg/News/560728.aspx#:~:text=7.9%20bcm%20from%20deep" target="_blank" rel="noopener noreferrer"><b class="sm" data-en="Deep groundwater">المياه الجوفية العميقة</b><p data-en="7.9 billion m³ a year from deep, non-renewable groundwater.">7.9 مليار م³ في السنة من مياه جوفية عميقة غير متجددة.</p><span class="src" data-en="Source: Ahram Online (minister, Jan 2026) ↗">المصدر: الأهرام أونلاين (وزير الري، يناير 2026) ↗</span></a>
+<a class="stat rv" style="--d:0.2s" href="https://english.ahram.org.eg/News/560728.aspx#:~:text=1.3%20bcm%20from%20rainfall" target="_blank" rel="noopener noreferrer"><b class="sm" data-en="Rain">الأمطار</b><p data-en="Only 1.3 billion m³ a year from rainfall.">1.3 مليار م³ بس في السنة من الأمطار.</p><span class="src" data-en="Source: Ahram Online (minister, Jan 2026) ↗">المصدر: الأهرام أونلاين (وزير الري، يناير 2026) ↗</span></a>
+<a class="stat rv" style="--d:0.3s" href="https://english.ahram.org.eg/News/560728.aspx#:~:text=650%20million%20cubic%20metres" target="_blank" rel="noopener noreferrer"><b class="sm" data-en="Desalination">التحلية</b><p data-en="650 million m³ a year from desalinated seawater.">650 مليون م³ في السنة من تحلية مياه البحر.</p><span class="src" data-en="Source: Ahram Online (minister, Jan 2026) ↗">المصدر: الأهرام أونلاين (وزير الري، يناير 2026) ↗</span></a>
+<a class="stat rv" style="--d:0.4s" href="https://english.ahram.org.eg/News/560728.aspx#:~:text=reusing%2023.2%20bcm" target="_blank" rel="noopener noreferrer"><b class="sm" data-en="Reuse">إعادة الاستخدام</b><p data-en="23.2 billion m³ reused each year, closing the gap between demand and resources.">23.2 مليار م³ بيتعاد استخدامها كل سنة، وبتسد الفرق بين الطلب والموارد.</p><span class="src" data-en="Source: Ahram Online (minister, Jan 2026) ↗">المصدر: الأهرام أونلاين (وزير الري، يناير 2026) ↗</span></a>
+</div>
+</div></section>
+
+<section id="ground"><div class="wrap">
+<h2 class="rv" data-en="Groundwater: the savings under our feet">المية الجوفية: الرصيد اللي تحت الأرض</h2>
+<p class="sub rv" data-en="A large share of fresh water is stored underground in layers of sand and rock. If we pull it out faster than it renews, the level drops.">جزء كبير من المية العذبة مخزّن تحت الأرض في طبقات الرمل والصخر. لو سحبنا منها أسرع من ما بتتجدد، المنسوب بينزل.</p>
+<svg class="fig rv" viewBox="0 0 520 270" role="img" aria-label="Aquifer">
+<rect x="0" y="70" width="520" height="50" fill="#8B6B4A" opacity=".45"/>
+<rect x="0" y="120" width="520" height="70" fill="var(--aq)" opacity=".35"/>
+<rect x="0" y="190" width="520" height="80" fill="#55606B" opacity=".5"/>
+<line x1="0" y1="130" x2="520" y2="130" stroke="var(--aq)" stroke-width="2" stroke-dasharray="7 6"/>
+<rect x="250" y="46" width="14" height="150" rx="3" fill="var(--card)" stroke="var(--tx)" stroke-width="2"/>
+<path d="M236 46H278L257 22Z" fill="var(--co)" stroke="var(--tx)" stroke-width="2"/>
+<path d="M60 12l-8 16M90 12l-8 16M120 12l-8 16" stroke="var(--aq)" stroke-width="3" stroke-linecap="round"/>
+<text x="20" y="100" text-anchor="start" data-en="Soil">التربة</text>
+<text x="20" y="160" text-anchor="start" data-en="Aquifer (water-saturated layer)">الخزان الجوفي (طبقة مشبعة بالمية)</text>
+<text x="20" y="235" text-anchor="start" data-en="Impermeable rock layer">طبقة صخرية صماء</text>
+<text x="500" y="122" text-anchor="end" data-en="Water table">منسوب المية الجوفية</text>
+<text x="300" y="36" text-anchor="start" data-en="Well">بئر</text>
+<text x="20" y="56" text-anchor="start" data-en="Rain recharges the aquifer">المطر بيغذّي الخزان</text>
+</svg>
+<p class="rv" style="color:var(--mu)" data-en="Aquifers renew very slowly, and some barely renew at all. In Egypt, deep non-renewable groundwater supplies about 7.9 billion m³ a year. <a class='inl' href='https://english.ahram.org.eg/News/560728.aspx#:~:text=7.9%20bcm%20from%20deep' target='_blank' rel='noopener noreferrer'>Source ↗</a> Every liter we save reduces the need to draw on sources like this.">الخزانات الجوفية بتتجدد ببطء شديد، وبعضها ما بيتجددش تقريبًا. في مصر، المياه الجوفية العميقة غير المتجددة بتساهم بحوالي 7.9 مليار م³ في السنة. <a class="inl" href="https://english.ahram.org.eg/News/560728.aspx#:~:text=7.9%20bcm%20from%20deep" target="_blank" rel="noopener noreferrer">المصدر ↗</a> كل لتر بنوفّره بيقلل الحاجة للسحب من مصادر زي دي.</p>
+</div></section>
+
+<section id="myth" class="alt"><div class="wrap">
+<h2 class="rv" data-en="Myths and facts">خرافات وحقايق</h2>
+<p class="sub rv" data-en="Tap any question.">اضغط على أي سؤال.</p>
+<div class="rv">
+<details><summary data-en="Is a small leak not a big deal?">هو التسريب الصغير مش مهم؟</summary><p data-en="No. A faucet dripping once a second wastes more than 3,000 gallons a year, about 11,000 liters (roughly 31 liters a day). <a class='inl' href='https://www.epa.gov/watersense/fix-leak-week#:~:text=one%20drip%20per%20second' target='_blank' rel='noopener noreferrer'>Source: EPA ↗</a>">لأ. حنفية بتنقّط نقطة كل ثانية بتضيّع أكتر من 3,000 جالون في السنة، يعني حوالي 11,000 لتر (حوالي 31 لتر في اليوم). <a class="inl" href="https://www.epa.gov/watersense/fix-leak-week#:~:text=one%20drip%20per%20second" target="_blank" rel="noopener noreferrer">المصدر: EPA ↗</a></p></details>
+<details><summary data-en="Is a shower always cheaper than a bath?">هو الدش دايمًا أوفر من البانيو؟</summary><p data-en="Usually yes, but duration is what matters: a standard shower uses 2.5 gallons (about 9.5 liters) a minute, so a 20-minute shower is about 50 gallons (about 190 liters), which can approach a full bathtub.">غالبًا آه، بس المدة هي اللي بتفرق: الدش القياسي بيصرف 2.5 جالون (حوالي 9.5 لتر) في الدقيقة، يعني دش 20 دقيقة حوالي 50 جالون (حوالي 190 لتر)، وده ممكن يقرّب من حوض استحمام متملي.</p></details>
+<details><summary data-en="Will the Nile never run out of water?">هل المية في النيل مش هتخلص؟</summary><p data-en="The river renews, but Egypt's share is fixed (55.5 billion m³ a year) while the population grows, so each person's share fell to about 473 m³ a year from around 2,000 in the early 1960s. <a class='inl' href='https://english.ahram.org.eg/News/580828.aspx#:~:text=473%20cubic%20metres' target='_blank' rel='noopener noreferrer'>Source: Ahram Online ↗</a>">النهر بيتجدد، بس حصة مصر منه ثابتة (55.5 مليار م³ في السنة) والسكان بيزيدوا، فنصيب الفرد وصل لحوالي 473 م³ في السنة بعد ما كان حوالي 2,000 في أوائل الستينات. <a class="inl" href="https://english.ahram.org.eg/News/580828.aspx#:~:text=473%20cubic%20metres" target="_blank" rel="noopener noreferrer">المصدر: الأهرام أونلاين ↗</a></p></details>
+<details><summary data-en="Will my individual effort matter?">هل مجهودي الفردي هيفرق؟</summary><p data-en="Yes. A hypothetical example: if every home saves 100 liters a day, every 1,000 homes save 100,000 liters a day.">أيوه. مثال افتراضي: لو كل بيت وفّر 100 لتر في اليوم، يبقى كل 1,000 بيت بيوفّروا 100,000 لتر في اليوم.</p></details>
+</div>
+</div></section>
+
+<section id="pledge"><div class="wrap">
+<h2 class="rv" data-en="Take the Qatra pledge">اتعهّد بقطرة</h2>
+<p class="sub rv" data-en="Type your name to get your pledge card. Press and hold the image to save it, or take a screenshot, and share it.">اكتب اسمك وخد بطاقة التعهد. اضغط على الصورة ضغطة طويلة عشان تحفظها، أو صوّر الشاشة وشاركها.</p>
+<div class="pledge rv"><input id="nm" type="text" maxlength="30" placeholder="اسمك" data-ph-ar="اسمك" data-ph-en="Your name" aria-label="اسمك"><button class="btn" id="go" type="button" data-en="Make my card">اعمل البطاقة</button></div>
+<div id="card" aria-live="polite"><h3 data-en="Pledge card">بطاقة تعهد</h3><p id="pl"></p><p class="note" style="color:#9DBFCB;margin:10px 0 0" data-en="Every drop counts">كل قطرة بتفرق</p><img id="pimg" alt="" style="display:block;margin:18px auto 0;max-width:min(340px,100%);border-radius:16px"></div>
+</div></section>
+
+<section id="sources" class="alt"><div class="wrap">
+<h2 class="rv" data-en="References and sources">المراجع والمصادر</h2>
+<p class="sub rv" data-en="Every number on the site comes from one of these. Tap a title to open the page it came from.">كل رقم في الموقع جاي من واحد من دول. اضغط على العنوان يفتحلك الصفحة اللي الرقم جاي منها.</p>
+<ul class="refs rv">
+<li><a href="https://english.ahram.org.eg/News/580828.aspx#:~:text=473%20cubic%20metres" target="_blank" rel="noopener noreferrer" data-en="Ministry of Water Resources and Irrigation: minister statements (Oct 2026) ↗">وزارة الموارد المائية والري: تصريحات الوزير (أكتوبر 2026) ↗</a><span data-en="473 m³ per person, the Nile supplying 98% of renewable resources, and Egypt's 55.5 billion m³ share (via Ahram Online).">نصيب الفرد 473 م³، النيل 98% من الموارد المتجددة، حصة مصر 55.5 مليار م³ (نقلًا عن الأهرام أونلاين).</span></li>
+<li><a href="https://english.ahram.org.eg/News/560728.aspx#:~:text=88.55%20billion" target="_blank" rel="noopener noreferrer" data-en="Ministry of Water Resources and Irrigation: demand and resources (Jan 2026) ↗">وزارة الموارد المائية والري: أرقام الطلب والموارد (يناير 2026) ↗</a><span data-en="Demand of 88.55 billion m³, agriculture 68.1 billion, renewable resources 65.35 billion, and reuse 23.2 billion (via Ahram Online).">الطلب 88.55 مليار م³، الزراعة 68.1 مليار، الموارد المتجددة 65.35 مليار، وإعادة الاستخدام 23.2 مليار (نقلًا عن الأهرام أونلاين).</span></li>
+<li><a href="https://www.mwri.gov.eg" target="_blank" rel="noopener noreferrer" data-en="Official website of the Ministry of Water Resources and Irrigation ↗">الموقع الرسمي لوزارة الموارد المائية والري ↗</a><span data-en="The ministry's official website.">الموقع الرسمي للوزارة.</span></li>
+<li><a href="https://read.oecd-ilibrary.org/en/publications/policies-for-the-future-of-farming-and-food-in-egypt_cab0cefd-en/full-report/sustainable-management-of-egypt-s-natural-resources-for-agriculture_32c29f34.html#:~:text=from%20985%20to%20511" target="_blank" rel="noopener noreferrer" data-en="OECD: FAO AQUASTAT data on Egypt ↗">OECD: بيانات FAO AQUASTAT عن مصر ↗</a><span data-en="Water per person fell from 985 to 511 m³ between 1990 and 2022.">نصيب الفرد من المية نزل من 985 إلى 511 م³ بين 1990 و2022.</span></li>
+<li><a href="https://www.usgs.gov/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener noreferrer" data-en="USGS: how much water is on Earth? ↗">هيئة المسح الجيولوجي الأمريكية (USGS): كام مية على الأرض؟ ↗</a><span data-en="Fresh water is 2.5% of Earth's water, with about 68.7% as ice and about 30.1% as groundwater.">المية العذبة 2.5% من مياه الأرض، منها حوالي 68.7% جليد وحوالي 30.1% جوفية.</span></li>
+<li><a href="https://www.epa.gov/watersense/fix-leak-week" target="_blank" rel="noopener noreferrer" data-en="EPA WaterSense: Fix a Leak Week ↗">EPA WaterSense: أسبوع إصلاح التسريبات ↗</a><span data-en="Dripping taps, the average home's leaks (9,300+ gallons), and the meter and toilet tests.">الحنفية اللي بتنقّط، متوسط تسريبات البيت (+9,300 جالون)، واختبار العدّاد والسيفون.</span></li>
+<li><a href="https://www.epa.gov/watersense/statistics-and-facts" target="_blank" rel="noopener noreferrer" data-en="EPA WaterSense: statistics and facts ↗">EPA WaterSense: إحصائيات وحقائق ↗</a><span data-en="Turning off the tap while brushing saves up to 8 gallons a day.">قفل الحنفية وقت تنضيف السنان بيوفّر حتى 8 جالون في اليوم.</span></li>
+<li><a href="https://www3.epa.gov/watersense/products/showerheads.html" target="_blank" rel="noopener noreferrer" data-en="EPA WaterSense: showerheads ↗">EPA WaterSense: رشاشات الدش ↗</a><span data-en="A standard showerhead uses 2.5 gallons a minute; a WaterSense one no more than 2.">الشاور القياسي بيستهلك 2.5 جالون في الدقيقة، والموفّر ما يزيدش عن 2.</span></li>
+<li><a href="https://19january2017snapshot.epa.gov/www3/watersense/pubs/indoor.html" target="_blank" rel="noopener noreferrer" data-en="EPA: indoor water use (archived copy) ↗">EPA: الاستهلاك داخل البيت (نسخة أرشيف) ↗</a><span data-en="Washing dishes under an open tap, and saving about 10 gallons with a filled sink.">غسيل الأطباق بالحنفية المفتوحة، وتوفير حوالي 10 جالون بحوض متملي.</span></li>
+<li><a href="https://www.epa.gov/system/files/documents/2026-02/ws-products-leak-flow-guide.pdf" target="_blank" rel="noopener noreferrer" data-en="EPA WaterSense: Know Your Flow guide ↗">EPA WaterSense: دليل أجهزة كشف التسريب ومراقبة التدفق ↗</a><span data-en="How leak-detection and flow-monitoring devices work, the idea behind the prototype.">إزاي بتشتغل أجهزة كشف التسريب ومراقبة التدفق، وهي الفكرة اللي المجسّم مبني عليها.</span></li>
+</ul>
+</div></section>
+</main>
+
+<footer><div class="wrap" data-en="Qatra · A water-conservation awareness project">قطرة · مشروع توعية بترشيد المياه</div></footer>
+
+<script>
+(function(){
+var d=document,$=function(i){return d.getElementById(i)},lang='ar',pname='';
+/* marquee: repeat phrases, then clone the set for a seamless loop */
+var ms=$('mqs');ms.innerHTML+=ms.innerHTML;var cl=ms.cloneNode(true);cl.removeAttribute('id');ms.parentNode.appendChild(cl);
+/* rain */
+var dr=$('drops');for(var i=0;i<14;i++){var e=d.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(5+Math.random()*6)+'s';e.style.animationDelay=(-Math.random()*8)+'s';dr.appendChild(e)}
+
+/* scroll gauge */
+var g=d.querySelector('#gauge i');
+function sc(){var h=d.documentElement.scrollHeight-innerHeight;g.style.height=(h>0?Math.min(100,scrollY/h*100):0)+'%'}
+addEventListener('scroll',sc,{passive:true});sc();
+/* count-up + replaying reveal */
+function count(b){cancelAnimationFrame(b._r);var t=+b.dataset.n,dc=+b.dataset.d||0,s=null;function f(ts){if(!s)s=ts;var p=Math.min((ts-s)/1400,1);b.textContent=(t*(1-Math.pow(1-p,3))).toFixed(dc);if(p<1)b._r=requestAnimationFrame(f)}b._r=requestAnimationFrame(f)}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){var t=x.target;
+if(x.intersectionRatio>=.15){if(!t.classList.contains('in')){t.classList.add('in');t.querySelectorAll('[data-n]').forEach(count)}}
+else if(!x.isIntersecting){t.classList.remove('in');t.querySelectorAll('[data-n]').forEach(function(b){cancelAnimationFrame(b._r);b.textContent=(0).toFixed(+b.dataset.d||0)})}})},{threshold:[0,.15]});
+d.querySelectorAll('.rv').forEach(function(r){io.observe(r)});
+/* calculator */
+var bx=d.querySelectorAll('.opt input');
+function calc(){var s=0,loc=lang=='ar'?'ar-EG':'en-US';bx.forEach(function(b){if(b.checked)s+=+b.dataset.l});
+$('day').textContent=s.toLocaleString(loc);$('month').textContent=(s*30).toLocaleString(loc);
+$('jfill').style.transform='translateY('+(130*(1-Math.min(1,s/335)))+'px)';
+$('gal').textContent=(s/3.785).toLocaleString(loc,{maximumFractionDigits:1});
+var j=Math.round(s*30/20).toLocaleString(loc),bt=Math.round(s/1.5).toLocaleString(loc),ar=lang=='ar';
+$('jar').textContent=s?(ar?'يعني حوالي '+j+' جركن 20 لتر في الشهر':'About '+j+' twenty-liter jerrycans a month'):'';
+$('bot').textContent=s?(ar?'وده زي '+bt+' زجاجة مية (1.5 لتر) في اليوم':'That equals '+bt+' 1.5-liter bottles a day'):''}
+bx.forEach(function(b){b.addEventListener('change',calc)});calc();
+var hb=$('howb');hb.addEventListener('click',function(){var o=$('how').classList.toggle('open');hb.setAttribute('aria-expanded',o)});
+/* tips tabs */
+d.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+d.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+d.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)})})});
+/* pledge */
+var PL={ar:[`أنا {n} أتعهّد إني أقفل الحنفية وقت ما مش محتاجها، وأشجّع اللي حواليا يعملوا زيي.`,`أنا {n} أتعهّد إني أصلّح أي تسريب أشوفه في بيتي، لأن نقطة كل ثانية بتضيّع لترات كتير.`,`أنا {n} أتعهّد إن الدش بتاعي مايزيدش عن 5 دقايق، وأقفل المية وأنا باتصبّن.`,`أنا {n} أتعهّد إني أسقي الزرع بدري الصبح أو بعد المغرب، وأستخدم جردل بدل الخرطوم.`,`أنا {n} أتعهّد إني أغسل الأطباق في حوض متملي بدل الحنفية المفتوحة.`,`أنا {n} أتعهّد إني أقرا عدّاد المية وأتأكد إن مفيش تسريب مستخبّي في بيتي.`,`أنا {n} أتعهّد إني أعلّم حد جديد النهارده إزاي يوفّر مية، لأن كل قطرة بتفرق.`,`أنا {n} أتعهّد إني أغيّر فلابر السيفون لو بقى بيسرّب، وأقفل الحنفية وأنا بنضّف سناني.`],
+en:[`I, {n}, pledge to turn off the tap when I don't need it and to encourage the people around me to do the same.`,`I, {n}, pledge to fix any leak I find at home, because one drop a second wastes many liters.`,`I, {n}, pledge to keep my showers under 5 minutes and turn off the water while I soap up.`,`I, {n}, pledge to water my plants early in the morning or after sunset and to use a bucket instead of a hose.`,`I, {n}, pledge to wash dishes in a filled sink instead of under a running tap.`,`I, {n}, pledge to read my water meter and make sure there is no hidden leak in my home.`,`I, {n}, pledge to teach someone new today how to save water, because every drop counts.`,`I, {n}, pledge to replace my toilet flapper if it leaks and to turn off the tap while I brush my teeth.`]},pidx=-1;
+function renderCard(){var t=PL[lang][pidx].split('{n}'),p=$('pl');p.textContent=t[0];var b=d.createElement('b');b.textContent=pname;p.appendChild(b);p.appendChild(d.createTextNode(t[1]||''));(d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(drawCard)}
+function mk(){var v=$('nm').value.trim();if(!v){$('nm').focus();return}
+pname=v;var i;do{i=Math.floor(Math.random()*PL.ar.length)}while(i===pidx);pidx=i;renderCard();
+$('card').classList.remove('on');void $('card').offsetWidth;$('card').classList.add('on')}
+$('go').addEventListener('click',mk);
+$('nm').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();mk()}});
+/* language */
+function applyLang(l){lang=l;var h=d.documentElement;h.lang=l;h.dir=l=='ar'?'rtl':'ltr';
+d.querySelectorAll('[data-en]').forEach(function(e){if(e.dataset.ar===undefined)e.dataset.ar=e.innerHTML;e.innerHTML=l=='en'?e.dataset.en:e.dataset.ar});
+var ip=$('nm');ip.placeholder=l=='en'?ip.dataset.phEn:ip.dataset.phAr;ip.setAttribute('aria-label',ip.placeholder);
+if(pname)renderCard();
+$('bg').setAttribute('aria-label',l=='en'?'Menu':'القائمة');$('cl').setAttribute('aria-label',l=='en'?'Close':'إغلاق');
+d.title=l=='en'?'Qatra – How not to waste water':'قطرة – إزاي منهدرش المية';
+d.querySelectorAll('.sw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l)});
+calc();refresh()}
+d.querySelectorAll('.sw button').forEach(function(b){b.addEventListener('click',function(){applyLang(b.dataset.lang)})});
+/* drawer */
+var dw=$('drawer'),bg=$('bg');
+d.querySelectorAll('.ml a').forEach(function(a,i){a.style.setProperty('--d',(.08+i*.04)+'s');a.addEventListener('click',closeM)});
+function openM(){dw.classList.add('open');dw.setAttribute('aria-hidden','false');bg.setAttribute('aria-expanded','true');setTimeout(function(){$('cl').focus()},50)}
+function closeM(){dw.classList.remove('open');dw.setAttribute('aria-hidden','true');bg.setAttribute('aria-expanded','false')}
+bg.addEventListener('click',openM);$('cl').addEventListener('click',function(){closeM();bg.focus()});$('bk').addEventListener('click',closeM);
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&dw.classList.contains('open')){closeM();bg.focus()}});
+
+/* ===== extras ===== */
+var snd=false,ac,almOn=true,spStarted=false,am,sir,sirT,SPH=228,sp=$('splash'),spw=$('spw'),spn=$('spn'),spsvg=$('spsvg'),spv=2000,spClosed=false,spDone=false,spRaf,spT=0,spInt;
+function plink(f){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.setValueAtTime(f||900,t);o.frequency.exponentialRampToValueAtTime((f||900)/2.5,t+.12);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g);g.connect(ac.destination);o.start();o.stop(t+.2)}catch(e){}}
+function getAC(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}return ac}
+function drip(){var c=ac;if(!c)return;var o=c.createOscillator(),g=c.createGain(),t=c.currentTime,f=700+Math.random()*500;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.7,t+.08);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.012,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.3)}
+function amb(on){var c=getAC();if(!c)return;
+if(!am){var n=c.createBuffer(1,c.sampleRate*2,c.sampleRate),a=n.getChannelData(0);for(var i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+var s=c.createBufferSource();s.buffer=n;s.loop=true;var hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;var lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;var g=c.createGain();g.gain.value=0;s.connect(hp);hp.connect(lp);lp.connect(g);g.connect(c.destination);s.start();am={g:g,t:0}}
+am.g.gain.setTargetAtTime(0,c.currentTime,.3);clearTimeout(am.t);
+if(on)(function dp(){drip();am.t=setTimeout(dp,1400+Math.random()*2600)})()}
+function siren(on){on=on&&almOn;
+if(on&&!sir){var c=getAC();if(!c)return;var o=c.createOscillator(),g=c.createGain(),hi=false;o.type='square';g.gain.value=.07;o.connect(g);g.connect(c.destination);o.start();sir={o:o,g:g};
+(function sw(){if(!sir)return;hi=!hi;sir.o.frequency.setTargetAtTime(hi?980:640,c.currentTime,.02);sirT=setTimeout(sw,480)})()}
+else if(!on&&sir){clearTimeout(sirT);try{sir.o.stop()}catch(e){}sir.g.disconnect();sir=null}}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3200)}
+function rain(n){for(var i=0;i<n;i++){var e=d.createElement('i');e.className='rn';e.style.left=(Math.random()*100)+'vw';e.style.animationDelay=(Math.random()*1.6)+'s';e.style.animationDuration=(1.2+Math.random())+'s';d.body.appendChild(e);(function(x){setTimeout(function(){x.remove()},4200)})(e)}}
+/* splash */
+function spSet(v){spv=v;spn.textContent=Math.round(v);spw.style.transform='translateY('+((1-v/2000)*SPH)+'px)'}
+function spCap(){var ar=lang=='ar',v=spv,t;
+if(spClosed&&v>473.5)t=ar?'الحنفية اتقفلت. بس الرقم الحقيقي النهارده 473':"The tap is closed. But today's real figure is 473";
+else if(v<=473.5)t=ar?'النهارده: تحت حد الندرة المطلقة (500)':'Today: below the absolute-scarcity line (500)';
+else if(v<=1000)t=ar?'سنة 1992: نزلنا تحت حد الفقر المائي (1000)':'1992: we fell below the water-poverty line (1,000)';
+else t=ar?'أوائل الستينات':'Early 1960s';
+$('spcap').textContent=t}
+function spTick(ts){if(spClosed||spDone)return;if(!spT)spT=ts;var p=Math.min(1,(ts-spT)/7000),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;spSet(2000-1527*e);spCap();
+if(p<1)spRaf=requestAnimationFrame(spTick);else{spDone=true;setTimeout(function(){spClose(false)},2600)}}
+function spClose(user){if(spClosed||!spStarted)return;spClosed=true;spsvg.classList.add('closed');clearInterval(spInt);plink(220);spCap();$('spend').classList.add('on');$('sphint').classList.remove('on')}
+function spExit(){cancelAnimationFrame(spRaf);clearInterval(spInt);sp.classList.add('out');sp.setAttribute('aria-hidden','true');d.documentElement.classList.remove('sp-open');setTimeout(function(){sp.style.display='none'},900)}
+$('spHit').addEventListener('click',function(){spClose(true)});
+$('spHit').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();spClose(true)}});
+$('spgo').addEventListener('click',spExit);$('spskip').addEventListener('click',spExit);
+$('spl').addEventListener('click',function(){applyLang(lang=='ar'?'en':'ar')});
+$('spsnd').addEventListener('click',toggleSnd);$('sndb').addEventListener('click',toggleSnd);
+function toggleSnd(){snd=!snd;amb(snd);if(snd)plink(900);refresh()}
+spSet(2000);
+$('spstart').addEventListener('click',function(){if(spStarted)return;spStarted=true;sp.classList.add('go');snd=true;amb(true);plink(900);refresh();spT=0;requestAnimationFrame(spTick);setTimeout(function(){$('sphint').classList.add('on')},900)});
+/* ripple + logo easter egg */
+d.addEventListener('click',function(e){var r=d.createElement('i');r.className='rp';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';d.body.appendChild(r);setTimeout(function(){r.remove()},800)});
+var lc=0,lt=0;d.querySelector('.brand').addEventListener('click',function(){var n=Date.now();lc=(n-lt<1200)?lc+1:1;lt=n;if(lc>=5){lc=0;rain(80);toast(lang=='ar'?'شكرًا إنك بتحافظ على المية 💧':'Thanks for protecting water 💧')}});
+/* theme */
+d.querySelectorAll('[data-theme-set]').forEach(function(b){b.addEventListener('click',function(){d.documentElement.setAttribute('data-theme',b.dataset.themeSet);d.querySelectorAll('[data-theme-set]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
+/* calculator sound */
+bx.forEach(function(b){b.addEventListener('change',function(){if(b.checked)plink(1000)})});
+/* 7-day challenge */
+var HAB={ar:['أقفل الحنفية وأنا بنضّف سناني','أقصّر الدش لـ 5 دقايق','أختبر السيفون بالألوان الغذائية','أقرا عدّاد المية بعد ساعتين من غير استخدام','أغسل الأطباق في حوض متملي','أسقي الزرع بدري الصبح أو بعد المغرب','أعلّم حد جديد إزاي يوفّر مية'],en:['Turn off the tap while brushing','Keep my shower to 5 minutes','Test the toilet with food coloring','Read the water meter after two idle hours','Wash dishes in a filled sink','Water plants early morning or after sunset','Teach someone new how to save water']},dn=[];
+try{dn=JSON.parse(localStorage.getItem('qatraDays')||'[]')}catch(e){dn=[]}
+function updDays(){var c=dn.length,ar=lang=='ar',loc=ar?'ar-EG':'en-US';$('dbar').style.width=(c/7*100)+'%';$('dprog').textContent=ar?'خلّصت '+c.toLocaleString(loc)+' من '+(7).toLocaleString(loc)+' أيام':c+' of 7 days done'}
+function renderDays(){var box=$('days'),loc=lang=='ar'?'ar-EG':'en-US';box.innerHTML='';HAB[lang].forEach(function(h,i){var b=d.createElement('button'),n=d.createElement('b'),t=d.createElement('span'),on=dn.indexOf(i)>-1;b.type='button';b.className='day'+(on?' done':'');b.setAttribute('aria-pressed',on);n.textContent=(i+1).toLocaleString(loc);t.textContent=h;b.appendChild(n);b.appendChild(t);
+b.addEventListener('click',function(){var k=dn.indexOf(i);if(k>-1)dn.splice(k,1);else{dn.push(i);plink(1100)}
+try{localStorage.setItem('qatraDays',JSON.stringify(dn))}catch(e){}
+var o=dn.indexOf(i)>-1;b.classList.toggle('done',o);b.setAttribute('aria-pressed',o);updDays();
+if(dn.length===7&&o){rain(70);toast(lang=='ar'?'مبروك! خلّصت تحدّي 7 أيام 🎉':'Congrats! You finished the 7-day challenge 🎉')}});box.appendChild(b)});updDays()}
+/* leak-detection simulator */
+var simT=false,simL=false;
+function sim(){var ar=lang=='ar',st=simT?'use':(simL?'leak':'ok'),fl=simT?6:(simL?0.13:0),m;
+$('dsvg').setAttribute('class','fig s-'+st);$('flowv').textContent=fl.toFixed(2);
+$('simT').textContent=ar?'الحنفيات: '+(simT?'مفتوحة':'مقفولة'):'Taps: '+(simT?'open':'closed');$('simT').setAttribute('aria-pressed',simT);
+$('simL').textContent=ar?'تسريب: '+(simL?'موجود':'مفيش'):'Leak: '+(simL?'yes':'none');$('simL').setAttribute('aria-pressed',simL);
+if(simT&&simL)m=ar?'التسريب مستخبّي وسط الاستخدام العادي. علشان كده المجسّم بيقارن في الوقت اللي المفروض مفيش فيه استخدام، زي الليل.':'The leak hides inside normal use. That is why the prototype compares readings when nobody should be using water, like at night.';
+else if(simT)m=ar?'الحنفيات شغّالة: ده استهلاك عادي، والمجسّم بيراقب بس.':'Taps are running: this is normal use, and the device only watches.';
+else if(simL)m=ar?'⚠ تسريب! الحنفيات مقفولة والحساس لسه بيقرا تدفق.':'⚠ Leak! The taps are closed but the sensor still reads flow.';
+else m=ar?'✓ كل حاجة سليمة: الحنفيات مقفولة ومفيش أي تدفق.':'✓ All good: the taps are closed and there is no flow.';
+$('vd').textContent=m;$('vd').className='vd rv in'+(st=='leak'&&!simT?' leak':'');
+$('simM').textContent=ar?(almOn?'🔔 الصفّارة: شغّالة':'🔕 الصفّارة: مكتومة'):(almOn?'🔔 Alarm: on':'🔕 Alarm: muted');$('simM').setAttribute('aria-pressed',almOn);
+siren(st=='leak')}
+$('simT').addEventListener('click',function(){simT=!simT;plink(700);sim()});
+$('simL').addEventListener('click',function(){simL=!simL;plink(500);sim()});
+$('simM').addEventListener('click',function(){almOn=!almOn;sim()});
+d.addEventListener('visibilitychange',function(){if(ac&&ac.state!=='closed'){if(d.hidden)ac.suspend();else ac.resume()}});
+/* refresh dynamic texts */
+function refresh(){var ar=lang=='ar';spCap();$('spl').textContent=ar?'English':'العربية';
+var sl=snd?(ar?'الصوت: شغّال':'Sound: on'):(ar?'الصوت: مقفول':'Sound: off');
+$('sndb').textContent=sl;$('sndb').setAttribute('aria-pressed',snd);
+$('spsnd').textContent=snd?'🔊':'🔇';$('spsnd').setAttribute('aria-pressed',snd);$('spsnd').setAttribute('aria-label',sl);
+$('spHit').setAttribute('aria-label',ar?'اقفل الحنفية':'Close the tap');
+renderDays();sim()}
+refresh();
+})();
+</script>
+</body>
+</html>
