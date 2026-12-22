@@ -605,10 +605,21 @@ d.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===
 /* pledge */
 var PL={ar:[`أنا {n} أتعهّد إني أقفل الحنفية وقت ما مش محتاجها، وأشجّع اللي حواليا يعملوا زيي.`,`أنا {n} أتعهّد إني أصلّح أي تسريب أشوفه في بيتي، لأن نقطة كل ثانية بتضيّع لترات كتير.`,`أنا {n} أتعهّد إن الدش بتاعي مايزيدش عن 5 دقايق، وأقفل المية وأنا باتصبّن.`,`أنا {n} أتعهّد إني أسقي الزرع بدري الصبح أو بعد المغرب، وأستخدم جردل بدل الخرطوم.`,`أنا {n} أتعهّد إني أغسل الأطباق في حوض متملي بدل الحنفية المفتوحة.`,`أنا {n} أتعهّد إني أقرا عدّاد المية وأتأكد إن مفيش تسريب مستخبّي في بيتي.`,`أنا {n} أتعهّد إني أعلّم حد جديد النهارده إزاي يوفّر مية، لأن كل قطرة بتفرق.`,`أنا {n} أتعهّد إني أغيّر فلابر السيفون لو بقى بيسرّب، وأقفل الحنفية وأنا بنضّف سناني.`],
 en:[`I, {n}, pledge to turn off the tap when I don't need it and to encourage the people around me to do the same.`,`I, {n}, pledge to fix any leak I find at home, because one drop a second wastes many liters.`,`I, {n}, pledge to keep my showers under 5 minutes and turn off the water while I soap up.`,`I, {n}, pledge to water my plants early in the morning or after sunset and to use a bucket instead of a hose.`,`I, {n}, pledge to wash dishes in a filled sink instead of under a running tap.`,`I, {n}, pledge to read my water meter and make sure there is no hidden leak in my home.`,`I, {n}, pledge to teach someone new today how to save water, because every drop counts.`,`I, {n}, pledge to replace my toilet flapper if it leaks and to turn off the tap while I brush my teeth.`]},pidx=-1;
-function renderCard(){var t=PL[lang][pidx].split('{n}'),p=$('pl');p.textContent=t[0];var b=d.createElement('b');b.textContent=pname;p.appendChild(b);p.appendChild(d.createTextNode(t[1]||''));(d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(drawCard)}
+function drawCard(){try{var W=1080,H=1350,c=d.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),ar=lang=='ar',F='"Readex Pro",Tahoma,sans-serif';
+var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#04121C');g.addColorStop(1,'#0A2536');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle='#3DD9E8';x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);x.textAlign='center';x.direction=ar?'rtl':'ltr';
+x.fillStyle='#3DD9E8';x.font='700 64px '+F;x.fillText(ar?'قطرة':'Qatra',W/2,190);
+x.fillStyle='#E8FBFF';x.font='600 54px '+F;x.fillText(ar?'بطاقة تعهّد':'Pledge card',W/2,280);
+x.beginPath();x.moveTo(W/2,340);x.bezierCurveTo(W/2+110,480,W/2+90,580,W/2,580);x.bezierCurveTo(W/2-90,580,W/2-110,480,W/2,340);x.fillStyle='#3DD9E8';x.fill();
+var ws=PL[lang][pidx].replace('{n}',pname).split(' '),ls=[],ln='';x.font='500 48px '+F;x.fillStyle='#E8FBFF';
+ws.forEach(function(w){var t=ln?ln+' '+w:w;if(x.measureText(t).width>W-240&&ln){ls.push(ln);ln=w}else ln=t});ls.push(ln);
+var y=700;ls.forEach(function(l){x.fillText(l,W/2,y);y+=80});
+x.fillStyle='#9DBFCB';x.font='500 40px '+F;x.fillText(ar?'كل قطرة بتفرق':'Every drop counts',W/2,H-110);
+$('pimg').src=c.toDataURL('image/png')}catch(e){}}
+function renderCard(){var t=PL[lang][pidx].split('{n}'),p=$('pl');p.textContent=t[0];var b=d.createElement('b');b.textContent=pname;p.appendChild(b);p.appendChild(d.createTextNode(t[1]||''));Promise.race([d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve(),new Promise(function(r){setTimeout(r,1500)})]).then(drawCard)}
 function mk(){var v=$('nm').value.trim();if(!v){$('nm').focus();return}
 pname=v;var i;do{i=Math.floor(Math.random()*PL.ar.length)}while(i===pidx);pidx=i;renderCard();
-$('card').classList.remove('on');void $('card').offsetWidth;$('card').classList.add('on')}
+$('card').classList.remove('on');void $('card').offsetWidth;$('card').classList.add('on');$('nm').blur();setTimeout(function(){$('card').scrollIntoView({behavior:'smooth',block:'start'})},250)}
 $('go').addEventListener('click',mk);
 $('nm').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();mk()}});
 /* language */
