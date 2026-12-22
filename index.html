@@ -227,6 +227,18 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mu);font-size:15px}
 .sp-begin{transition:opacity .4s}.sp-begin .btn{font-size:26px;padding:16px 64px}
 #splash.go .sp-begin{opacity:0;pointer-events:none}
 #splash:not(.go) .sdp{display:none}#splash:not(.go) .spwave,#splash:not(.go) .ring{animation-play-state:paused}
+.imp{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite;animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s-use .imp{animation-duration:.45s;animation-play-state:running}.s-leak .imp{animation-duration:2.6s;animation-play-state:running}
+#ssvg .zf{stroke:#4FC3F7;stroke-width:6;stroke-dasharray:12 12;stroke-linecap:round;opacity:0;animation:dsh .8s linear infinite;transition:opacity .4s}
+#ssvg.s-use .zf{opacity:1}#ssvg.s-leak .zf{opacity:.6;stroke-dasharray:3 21;animation-duration:2.4s}
+#ssvg .pw{display:none;fill:none;stroke:#3DD9E8;stroke-width:3}
+#ssvg.s-ok .p-ok,#ssvg.s-use .p-use,#ssvg.s-leak .p-leak{display:inline}
+#ssvg .wg{animation:wvm 1s linear infinite}#ssvg.s-use .wg{animation-duration:.5s}#ssvg.s-ok .wg{animation-play-state:paused}
+@keyframes wvm{to{transform:translateX(-200px)}}
+#splash{overflow-y:auto;justify-content:safe center}
+@media(max-height:760px){#splash{padding-top:58px;padding-bottom:12px}.sp-num{font-size:clamp(48px,min(17vw,15vh),150px)}.sp-jug{width:min(280px,58vw,40vh)}.sp-cap{min-height:2.6em;font-size:14px}.sp-end{min-height:84px}.sp-begin .btn{font-size:22px;padding:12px 48px}}
+@media(max-height:520px){.sp-k{display:none}.sp-jug{width:min(280px,58vw,34vh)}}
 </style>
 </head>
 <body>
@@ -447,7 +459,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mu);font-size:15px}
 <rect x="14" y="86" width="532" height="9" rx="4.5" fill="#fff" opacity=".18"/>
 <line class="flow" x1="34" y1="104" x2="526" y2="104"/>
 <text x="30" y="76" text-anchor="start" data-en="Main pipe">الماسورة الرئيسية</text>
-<rect x="236" y="54" width="88" height="40" rx="8" fill="#263238" stroke="#3DD9E8" stroke-width="2"/><text x="280" y="79" text-anchor="middle" style="fill:#E8FBFF;font-size:12px" data-en="Flow sensor">حساس التدفق</text>
+<rect x="236" y="54" width="88" height="40" rx="8" fill="#263238" stroke="#3DD9E8" stroke-width="2"/><g transform="translate(280 68)"><g class="imp"><circle r="10" fill="#37474F" stroke="#3DD9E8" stroke-width="1.5"/><path d="M-9 0H9M0 -9V9" stroke="#3DD9E8" stroke-width="2.5" stroke-linecap="round"/></g></g><text x="280" y="90" text-anchor="middle" style="fill:#E8FBFF;font-size:12px" data-en="Flow sensor">حساس التدفق</text>
 <path d="M236 74H204V164H236" fill="none" stroke="#FFC107" stroke-width="2.5" stroke-linejoin="round"/>
 <rect x="236" y="138" width="124" height="62" rx="8" fill="#1B5E20" stroke="#81C784" stroke-width="2"/><rect x="250" y="150" width="30" height="22" rx="3" fill="#263238"/><rect x="292" y="150" width="56" height="8" rx="2" fill="#A5D6A7"/><rect x="292" y="164" width="40" height="8" rx="2" fill="#A5D6A7"/><text x="298" y="190" text-anchor="middle" style="fill:#E8FBFF;font-size:12px" data-en="Microcontroller">المتحكم الدقيق</text>
 <path d="M360 168H402" stroke="#FFC107" stroke-width="2.5"/>
@@ -456,6 +468,29 @@ footer{padding:40px 0 60px;text-align:center;color:var(--mu);font-size:15px}
 </svg>
 <p class="eq rv"><span data-en="Flow reading:">قراءة التدفق:</span> <strong id="flowv">0.00</strong> <span data-en="L/min (illustrative example)">لتر/دقيقة (مثال توضيحي)</span></p>
 <p class="vd rv" id="vd" aria-live="polite"></p>
+<h3 class="rv" style="margin-top:34px" data-en="Inside the flow sensor">جوّه حساس التدفق</h3>
+<svg id="ssvg" class="fig s-ok" viewBox="0 0 560 230" role="img" aria-label="Flow sensor detail">
+<defs><clipPath id="wclip"><rect x="340" y="50" width="200" height="70"/></clipPath></defs>
+<rect x="20" y="118" width="300" height="76" rx="12" fill="#78909C"/><rect x="28" y="126" width="284" height="60" rx="8" fill="#29B6F6" opacity=".25"/>
+<line class="zf" x1="40" y1="156" x2="300" y2="156"/>
+<g transform="translate(170 156)"><g class="imp"><circle r="27" fill="#263238" stroke="#3DD9E8" stroke-width="2"/><path d="M-24 0H24M0 -24V24" stroke="#3DD9E8" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="0" r="5" fill="#FF5252"/></g></g>
+<rect x="138" y="50" width="64" height="40" rx="8" fill="#263238" stroke="#FFC107" stroke-width="2"/><text x="170" y="75" text-anchor="middle" style="fill:#E8FBFF;font-size:12px" data-en="Hall sensor">حساس Hall</text>
+<path d="M170 90V128" stroke="#FFC107" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="170" y="216" text-anchor="middle" data-en="Magnet on a blade = one pulse per turn">مغناطيس على ريشة = نبضة كل لفّة</text>
+<text x="20" y="108" text-anchor="start" data-en="Pipe cut-away">قطاع في الماسورة</text>
+<path d="M202 70H340" stroke="#FFC107" stroke-width="2.5" fill="none"/>
+<rect x="340" y="50" width="200" height="70" rx="8" fill="#0B1E28" stroke="#3DD9E8" stroke-width="1.5"/>
+<g clip-path="url(#wclip)"><g transform="translate(340 0)"><g class="wg"><path class="pw p-ok" d="M0 105H400"/><path class="pw p-use" id="wu"/><path class="pw p-leak" id="wl"/></g></g></g>
+<text x="440" y="40" text-anchor="middle" data-en="Pulse signal">إشارة النبضات</text>
+<text x="440" y="142" text-anchor="middle" data-en="Sent to the microcontroller">بتتبعت للمتحكم الدقيق</text>
+</svg>
+<p class="eq rv"><span data-en="Pulses:">النبضات:</span> <strong id="pulv">0</strong> <span data-en="pulses/s (illustrative example)">نبضة/ثانية (مثال توضيحي)</span></p>
+<ol class="path">
+<li class="rv"><em>1</em><h3 data-en="Water turns a tiny wheel">المية بتلفّ مروحة صغيرة</h3><p data-en="Flowing water spins a small impeller inside the pipe. The more flow, the faster it turns.">المية اللي معدّية بتلفّ مروحة صغيرة جوه الماسورة، وكل ما التدفق زاد لفّت أسرع.</p></li>
+<li class="rv"><em>2</em><h3 data-en="A magnet makes a pulse">مغناطيس بيعمل نبضة</h3><p data-en="A magnet on one blade passes a Hall-effect sensor, which sends one electrical pulse per turn.">مغناطيس على ريشة بيعدّي قدّام حساس Hall، فيطلع نبضة كهربية مع كل لفّة.</p></li>
+<li class="rv"><em>3</em><h3 data-en="Pulses become litres">النبضات بتتحوّل للترات</h3><p data-en="The microcontroller counts pulses every second. Pulses per second are proportional to the flow, so it converts them into litres per minute.">المتحكم الدقيق بيعدّ النبضات كل ثانية. عدد النبضات في الثانية بيتناسب مع التدفق، فبيحوّله للتر/دقيقة.</p></li>
+<li class="rv"><em>4</em><h3 data-en="Small constant flow means a leak">تدفق صغير ومستمر يعني تسريب</h3><p data-en="If a small reading stays for a long time while the taps are closed, for example an hour at night, the device treats it as a leak and turns on the LED and the buzzer.">لو فضلت قراءة صغيرة لفترة طويلة والحنفيات مقفولة، زي ساعة بالليل، المجسّم يعتبرها تسريب ويشغّل المصباح والجرس.</p></li>
+</ol>
 <h3 class="rv" style="margin-top:34px" data-en="How the prototype works">المجسّم بيشتغل إزاي؟</h3>
 <ol class="path">
 <li class="rv"><em>1</em><h3 data-en="Flow sensor">حساس التدفق</h3><p data-en="Mounted on the main pipe, it measures how much water passes.">بيتركّب على الماسورة الرئيسية وبيقيس كمية المية اللي معدّية.</p></li>
@@ -694,8 +729,10 @@ var o=dn.indexOf(i)>-1;b.classList.toggle('done',o);b.setAttribute('aria-pressed
 if(dn.length===7&&o){rain(70);toast(lang=='ar'?'مبروك! خلّصت تحدّي 7 أيام 🎉':'Congrats! You finished the 7-day challenge 🎉')}});box.appendChild(b)});updDays()}
 /* leak-detection simulator */
 var simT=false,simL=false;
+function wv(p,c){var s='M0 105';for(var i=0;i<c;i++){var x=i*p;s+='H'+(x+p*.35)+'V75H'+(x+p*.7)+'V105H'+(x+p)}return s}
+$('wu').setAttribute('d',wv(20,20));$('wl').setAttribute('d',wv(200,2));
 function sim(){var ar=lang=='ar',st=simT?'use':(simL?'leak':'ok'),fl=simT?6:(simL?0.13:0),m;
-$('dsvg').setAttribute('class','fig s-'+st);$('flowv').textContent=fl.toFixed(2);
+$('dsvg').setAttribute('class','fig s-'+st);$('ssvg').setAttribute('class','fig s-'+st);$('pulv').textContent=simT?45:(simL?1:0);$('flowv').textContent=fl.toFixed(2);
 $('simT').textContent=ar?'الحنفيات: '+(simT?'مفتوحة':'مقفولة'):'Taps: '+(simT?'open':'closed');$('simT').setAttribute('aria-pressed',simT);
 $('simL').textContent=ar?'تسريب: '+(simL?'موجود':'مفيش'):'Leak: '+(simL?'yes':'none');$('simL').setAttribute('aria-pressed',simL);
 if(simT&&simL)m=ar?'التسريب مستخبّي وسط الاستخدام العادي. علشان كده المجسّم بيقارن في الوقت اللي المفروض مفيش فيه استخدام، زي الليل.':'The leak hides inside normal use. That is why the prototype compares readings when nobody should be using water, like at night.';
